@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EACO 情绪经济 · 地球村财商大富翁</title>
+<meta name="description" content="EACO 情绪经济主题站：七大赛道 × Web3 落地、财商大富翁小游戏、普通人被动收入方法论、100 高维认知模型，多语与三套亚洲设计风格。">
+<style>
+/* ============ THEME TOKENS ============ */
+body[data-theme="huaxia"]{--bg:#f6efe0;--panel:#fffdf4;--panel2:#f1e6cd;--text:#3a2419;--muted:#8a6b4f;--line:#d9c49b;--brand:#9e2b25;--brand2:#b8860b;--gold:#b8860b;--ok:#3e7d52;--bad:#b23a2e;--shadow:0 8px 28px rgba(120,60,20,.12);--font:Georgia,"Songti SC","STSong","Noto Serif SC",serif;--radius:16px}
+body[data-theme="wabi"]{--bg:#f3f2ec;--panel:#fbfbf7;--panel2:#e9ece3;--text:#2c332b;--muted:#6d7867;--line:#d6ddcc;--brand:#4f6b54;--brand2:#7a8b6b;--gold:#8a7a52;--ok:#4f6b54;--bad:#a55d4a;--shadow:0 8px 30px rgba(50,70,50,.10);--font:-apple-system,"PingFang SC","Noto Sans SC","Segoe UI",sans-serif;--radius:10px}
+body[data-theme="nanyang"]{--bg:#fff6ee;--panel:#ffffff;--panel2:#ffead8;--text:#33241c;--muted:#936f57;--line:#f2d7bf;--brand:#e2623c;--brand2:#f0a03c;--gold:#e08a2c;--ok:#2e9a83;--bad:#d1495b;--shadow:0 10px 30px rgba(226,98,60,.16);--font:-apple-system,"PingFang SC","Noto Sans SC","Segoe UI",sans-serif;--radius:22px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.65;transition:background .35s,color .35s}
+a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}
+img{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.btn{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--text);font-family:inherit;padding:9px 16px;border-radius:999px;font-size:.9rem;transition:.18s}
+.btn:hover{transform:translateY(-1px);border-color:var(--brand)}
+.btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border:none;font-weight:700}
+.btn.sm{padding:6px 12px;font-size:.8rem}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;margin-right:auto}
+.logo .m{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;display:grid;place-items:center;font-weight:900;font-size:1.2rem}
+.logo small{display:block;font-size:.66rem;font-weight:500;color:var(--muted)}
+.ctrls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+select,input[type=number]{font-family:inherit;font-size:.82rem;padding:6px 8px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text)}
+.themes{display:flex;gap:5px}
+.tdot{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);cursor:pointer}
+.tdot[data-t=huaxia]{background:linear-gradient(135deg,#9e2b25,#b8860b)}
+.tdot[data-t=wabi]{background:linear-gradient(135deg,#4f6b54,#9aa88e)}
+.tdot[data-t=nanyang]{background:linear-gradient(135deg,#e2623c,#f0a03c)}
+.tdot.on{border-color:var(--text);box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--brand)}
+nav.toc{display:flex;gap:14px;flex-wrap:wrap;padding:0 0 9px;font-size:.83rem}
+nav.toc a{color:var(--muted)}nav.toc a:hover{color:var(--brand);text-decoration:none}
+
+/* hero */
+.hero{text-align:center;padding:60px 0 30px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0,color-mix(in srgb,var(--brand) 12%,transparent),transparent 60%);pointer-events:none}
+.hero .kick{display:inline-block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);border:1px solid var(--line);border-radius:999px;padding:5px 14px;background:var(--panel)}
+.hero h1{font-size:clamp(2rem,5.2vw,3.4rem);line-height:1.2;margin:16px 0 8px;background:linear-gradient(135deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:clamp(1rem,2.2vw,1.22rem);color:var(--muted);max-width:820px;margin:0 auto}
+.hero .lead b{color:var(--brand)}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.ca{margin:26px auto 0;max-width:820px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow)}
+.ca .lbl{font-size:.72rem;color:var(--muted);font-weight:700;letter-spacing:.05em}
+.ca .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.ca code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;color:var(--brand);font-weight:700;word-break:break-all}
+.warn{color:var(--bad);font-size:.78rem;margin-top:6px}
+
+/* section */
+section{padding:46px 0;border-top:1px solid var(--line)}
+.sh{text-align:center;margin-bottom:26px}
+.sh h2{font-size:clamp(1.4rem,3.4vw,2rem)}
+.sh .bar{width:56px;height:4px;border-radius:4px;background:linear-gradient(135deg,var(--brand),var(--brand2));margin:10px auto 0}
+.sh p{color:var(--muted);max-width:820px;margin:10px auto 0;font-size:.92rem}
+.badge{display:inline-block;font-size:.68rem;padding:2px 9px;border-radius:999px;background:var(--panel2);color:var(--muted);border:1px solid var(--line);margin-left:6px;vertical-align:middle}
+
+/* cards / grid */
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.card h3{font-size:1.02rem;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.card p{font-size:.86rem;color:var(--muted)}
+.pill{font-size:.7rem;padding:2px 9px;border-radius:999px;background:var(--panel2);color:var(--brand);font-weight:700}
+.can{color:var(--ok)}.cannot{color:var(--bad)}
+
+/* table */
+.tbl-wrap{overflow:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;min-width:900px;font-size:.82rem}
+th,td{border-bottom:1px solid var(--line);padding:11px 12px;text-align:left;vertical-align:top}
+th{background:var(--panel2);position:sticky;top:0;font-size:.78rem;letter-spacing:.03em}
+tbody tr:hover{background:color-mix(in srgb,var(--brand) 5%,transparent)}
+td b{color:var(--brand)}
+
+/* game */
+.game{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+@media(max-width:860px){.game{grid-template-columns:1fr}}
+.setup{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:14px}
+.field{display:flex;flex-direction:column;gap:4px;font-size:.78rem;color:var(--muted)}
+.field select,.field input{min-width:120px}
+.board{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;aspect-ratio:1;background:var(--panel2);padding:10px;border:1px solid var(--line);border-radius:var(--radius)}
+.cell{border-radius:9px;font-size:.66rem;padding:5px;display:flex;flex-direction:column;justify-content:space-between;background:var(--panel);border:1px solid var(--line);position:relative;overflow:hidden;min-height:0}
+.cell .ic{font-size:1rem}.cell .nm{line-height:1.15}.cell.asset{border-left:4px solid var(--c)}
+.cell.on{outline:3px solid var(--brand);outline-offset:-3px}
+.cell .tok{position:absolute;top:3px;right:3px;font-size:.9rem}
+.center-cell{grid-column:2/6;grid-row:2/6;background:var(--panel);border:1px dashed var(--brand);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:10px}
+.center-cell .big{font-size:.9rem;font-weight:800;color:var(--brand)}
+.dice{font-size:2rem;letter-spacing:4px}
+.panel h4{font-size:.95rem;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.stat-row{display:flex;justify-content:space-between;font-size:.84rem;padding:6px 0;border-bottom:1px dashed var(--line)}
+.stat-row b{color:var(--brand)}
+.log{font-size:.76rem;max-height:190px;overflow:auto;background:var(--panel2);border-radius:10px;padding:10px;line-height:1.5}
+.log div{padding:3px 0;border-bottom:1px dashed var(--line)}
+.dim{display:flex;gap:8px;margin-top:8px}
+.dim div{flex:1;text-align:center;background:var(--panel2);border-radius:10px;padding:8px 4px;font-size:.74rem}
+.dim b{display:block;font-size:1.1rem;color:var(--brand)}
+.prog{height:10px;border-radius:999px;background:var(--panel2);overflow:hidden;margin-top:6px}
+.prog i{display:block;height:100%;background:linear-gradient(135deg,var(--brand),var(--brand2));width:0;transition:width .5s}
+
+/* strategy */
+.alloc{display:flex;height:26px;border-radius:999px;overflow:hidden;border:1px solid var(--line);margin:10px 0}
+.alloc span{display:grid;place-items:center;font-size:.66rem;color:#fff;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:.76rem;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
+
+/* minds */
+.mind-tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
+.minds{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.mind{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:11px 13px;box-shadow:var(--shadow)}
+.mind .t{font-weight:700;font-size:.9rem}.mind .s{font-size:.78rem;color:var(--muted);margin-top:3px}
+.mind .d{font-size:.66rem;color:var(--brand);margin-top:5px}
+.mind.hide{display:none}
+
+/* steps / path */
+.steps{counter-reset:s;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;position:relative;padding-left:52px}
+.step:before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:14px;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;display:grid;place-items:center;font-weight:800;font-size:.85rem}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.flow span{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:.82rem;font-weight:600}
+.flow i{color:var(--brand);font-style:normal;font-weight:900}
+
+/* footer */
+footer{border-top:1px solid var(--line);background:var(--panel2);padding:40px 0 26px;margin-top:20px}
+.fg{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+footer h4{font-size:.95rem;margin-bottom:10px;color:var(--brand)}
+footer ul{list-style:none;font-size:.8rem}footer li{margin:6px 0;word-break:break-all}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.links a{display:flex;gap:7px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:.8rem}
+.links a:hover{text-decoration:none;border-color:var(--brand)}
+.links .n{width:20px;height:20px;flex:0 0 20px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;display:grid;place-items:center;font-size:.66rem;font-weight:800}
+.principle{text-align:center;max-width:760px;margin:26px auto 0;padding:14px 18px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);font-weight:700}
+.disc{text-align:center;color:var(--muted);font-size:.74rem;margin-top:20px;line-height:1.6;max-width:900px;margin-inline:auto}
+.copy{text-align:center;color:var(--muted);font-size:.74rem;margin-top:12px}
+html[dir=rtl] .hd,html[dir=rtl] nav.toc{direction:rtl}
+
+/* faq */
+.faq-tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+.faq-list{display:grid;gap:8px}
+.faq-item{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.faq-item summary{cursor:pointer;list-style:none;padding:12px 16px;font-size:.9rem;font-weight:600;display:flex;align-items:center;gap:10px}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:hover{background:var(--panel2)}
+.faq-item summary .qn{width:26px;height:26px;flex:0 0 26px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;display:grid;place-items:center;font-size:.66rem;font-weight:800}
+.faq-item summary .tx{flex:1;line-height:1.4}
+.faq-item summary .ar{color:var(--muted);transition:transform .2s}
+.faq-item[open] summary .ar{transform:rotate(90deg)}
+.faq-item .ans{padding:0 16px 14px 52px;font-size:.85rem;color:var(--muted);line-height:1.75}
+.faq-item .ans b{color:var(--brand)}
+.faq-item.hide{display:none}
+.faq-cat{font-size:.66rem;padding:2px 9px;border-radius:999px;background:var(--panel2);color:var(--brand);white-space:nowrap}
+
+/* toast + modal */
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:.82rem;opacity:0;pointer-events:none;transition:.3s;z-index:99;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(-4px)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;place-items:center;z-index:100;padding:18px}
+.modal.on{display:grid}
+.modal .box{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);max-width:620px;width:100%;max-height:86vh;overflow:auto;padding:24px}
+.modal h3{color:var(--brand);margin-bottom:10px}
+.grade{font-size:3rem;text-align:center;background:linear-gradient(135deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900}
+@media(max-width:640px){.hero{padding:40px 0 20px}.board{gap:4px;padding:6px}.log{max-height:150px}}
+</style>
+</head>
+<body data-theme="huaxia">
+<header>
+ <div class="wrap">
+  <div class="hd">
+   <div class="logo"><div class="m">E</div><div>EACO 情绪经济<small data-i18n="logo_sub">地球村财商大富翁 · 正能量闭环</small></div></div>
+   <div class="ctrls">
+    <select id="langSel" aria-label="Language"></select>
+    <div class="themes" title="设计风格 / Design styles">
+     <span class="tdot on" data-t="huaxia" title="华夏朱金"></span>
+     <span class="tdot" data-t="wabi" title="和风侘寂"></span>
+     <span class="tdot" data-t="nanyang" title="南洋暖阳"></span>
+    </div>
+   </div>
+  </div>
+  <nav class="toc">
+   <a href="#game" data-i18n="nav_game">财商大富翁</a>
+   <a href="#spend" data-i18n="nav_spend">花钱方案</a>
+   <a href="#tracks" data-i18n="nav_tracks">七大赛道</a>
+   <a href="#table" data-i18n="nav_table">落地表</a>
+   <a href="#web3" data-i18n="nav_web3">Web3 闭环</a>
+   <a href="#income" data-i18n="nav_income">被动收入</a>
+   <a href="#minds" data-i18n="nav_minds">100 认知</a>
+   <a href="#faq" data-i18n="nav_faq">常见100问</a>
+   <a href="#about" data-i18n="nav_about">EACO 信息</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+<!-- HERO -->
+<div class="hero wrap">
+ <span class="kick" data-i18n="hero_kick">EACO × 情绪经济 × 财商教育</span>
+ <h1 data-i18n="hero_title">地球村财商大富翁</h1>
+ <p class="lead" data-i18n="hero_lead">用 <b>EACO</b> 把真实的情绪消费、社群共创与实体商户复购，做成链上<b>可记录、可核验、可激励</b>的会员体系 —— 先在虚拟世界练好财商，再到现实世界建立真正的被动收入。</p>
+ <div class="cta">
+  <a href="#game" class="btn primary" data-i18n="cta_play">▶ 开始游戏</a>
+  <a href="#tracks" class="btn" data-i18n="cta_tracks">七大赛道 →</a>
+ </div>
+ <div class="ca">
+  <div class="lbl">CA · Solana Mint（认准合约地址，谨防假币）</div>
+  <div class="row"><code id="caCode">DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH</code><button class="btn sm" id="copyCa" data-i18n="copy">复制</button></div>
+  <div class="warn" data-i18n="ca_warn">总供应量 13.5 亿枚 · LP 10% 永久锁定 · EACO = 正能量 × 积极态度 × 全球协作 × 持续优化</div>
+ </div>
+</div>
+
+<!-- GAME -->
+<section id="game" class="wrap">
+ <div class="sh"><h2 data-i18n="sec_game">🎲 财商大富翁 · EACO Tycoon</h2><div class="bar"></div>
+  <p data-i18n="sec_game_p">参考 Cashflow、monopoly-money、Broke.io 等优秀开源大富翁玩法：掷骰、买资产、收租、控支出，在有限年限内把 EACO 从"花掉"变成"生钱"。单人沙盘，纯模拟，不构成投资建议。</p></div>
+
+ <div class="setup card">
+  <div class="field"><span data-i18n="f_role">人物角色</span><select id="gRole"></select></div>
+  <div class="field"><span data-i18n="f_budget">初始 EACO</span><select id="gBudget"><option value="5000000">500 万</option><option value="10000000" selected>1000 万</option><option value="20000000">2000 万</option><option value="50000000">5000 万</option></select></div>
+  <div class="field"><span data-i18n="f_price">假设单价</span><select id="gPrice"><option value="1">$1</option><option value="3" selected>$3</option><option value="5">$5</option><option value="10">$10</option></select></div>
+  <div class="field"><span data-i18n="f_years">花完年限</span><select id="gYears"><option value="1">1 年</option><option value="2">2 年</option><option value="3">3 年</option><option value="4">4 年</option><option value="5" selected>5 年</option><option value="10">10 年</option></select></div>
+  <button class="btn primary" id="gStart" data-i18n="f_start">开始新局</button>
+ </div>
+
+ <div class="game">
+  <div class="card">
+   <div class="board" id="board"></div>
+   <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+    <button class="btn primary" id="rollBtn" data-i18n="roll">🎲 掷骰前进</button>
+    <button class="btn" id="buyBtn" data-i18n="buy" disabled>买入资产</button>
+    <button class="btn" id="skipBtn" data-i18n="skip" disabled>放弃</button>
+    <span id="turnInfo" style="font-size:.82rem;color:var(--muted)"></span>
+   </div>
+  </div>
+  <div class="card">
+   <h4><span data-i18n="ledger">账本 / 现金流</span><span id="phaseTag" class="pill">—</span></h4>
+   <div class="stat-row"><span data-i18n="st_cash">EACO 余额</span><b id="stCash">—</b></div>
+   <div class="stat-row"><span data-i18n="st_asset">资产估值(EACO)</span><b id="stAsset">—</b></div>
+   <div class="stat-row"><span data-i18n="st_passive">季度被动收入</span><b id="stPassive">—</b></div>
+   <div class="stat-row"><span data-i18n="st_expense">季度生活支出</span><b id="stExpense">—</b></div>
+   <div class="stat-row"><span data-i18n="st_net">净资产(USD)</span><b id="stNet">—</b></div>
+   <div class="stat-row"><span data-i18n="st_free">财务自由度</span><b id="stFree">—</b></div>
+   <div class="prog"><i id="freeBar"></i></div>
+   <div class="dim">
+    <div><b id="dFQ">0</b><span data-i18n="dim_fq">财商 FQ</span></div>
+    <div><b id="dEQ">0</b><span data-i18n="dim_eq">情商 EQ</span></div>
+    <div><b id="dIQ">0</b><span data-i18n="dim_iq">智商 IQ</span></div>
+   </div>
+   <h4 style="margin-top:14px" data-i18n="g_log">决策日志</h4>
+   <div class="log" id="gLog"><div data-i18n="log_start">点「开始新局」并掷骰，开始你的财商之旅。</div></div>
+  </div>
+ </div>
+</section>
+
+<!-- SPEND STRATEGY -->
+<section id="spend" class="wrap">
+ <div class="sh"><h2 data-i18n="sec_spend">💰 500 万 ~ 5000 万 EACO，1~10 年怎么花？</h2><div class="bar"></div>
+  <p data-i18n="sec_spend_p">同一笔钱，年限不同，策略完全不同。核心不是"花光"，而是把 EACO 配置成能持续产生现金流的资产与认知。下面为推演模型（假设单价可切换），非价格预测、非收益承诺。</p></div>
+ <div class="setup card">
+  <div class="field"><span data-i18n="f_budget">初始 EACO</span><select id="sBudget"><option value="5000000">500 万</option><option value="10000000" selected>1000 万</option><option value="20000000">2000 万</option><option value="50000000">5000 万</option></select></div>
+  <div class="field"><span data-i18n="f_years">花完年限</span><select id="sYears"><option value="1">1 年</option><option value="2">2 年</option><option value="3">3 年</option><option value="5" selected>5 年</option><option value="10">10 年</option></select></div>
+ </div>
+ <div class="g2 grid">
+  <div class="card"><h3 data-i18n="alloc_title">推荐配置比例</h3><div class="alloc" id="allocBar"></div><div class="legend" id="allocLegend"></div>
+   <div id="allocNote" style="font-size:.84rem;color:var(--muted);margin-top:12px"></div></div>
+  <div class="card"><h3 data-i18n="proj_title">推演结果（模型测算）</h3>
+   <div class="stat-row"><span data-i18n="proj_spent">累计投入/花出</span><b id="pSpent">—</b></div>
+   <div class="stat-row"><span data-i18n="proj_passive">第 N 年被动收入</span><b id="pPassive">—</b></div>
+   <div class="stat-row"><span data-i18n="proj_net">期末净资产(USD)</span><b id="pNet">—</b></div>
+   <div class="stat-row"><span data-i18n="proj_free">是否覆盖支出</span><b id="pFree">—</b></div>
+   <p style="font-size:.76rem;color:var(--muted);margin-top:10px" data-i18n="proj_note">模型假设：被动收入资产年化产出 8%~12%（示意值），认知/健康投入提升长期收入能力。实际结果取决于真实经营，EACO 只是权益记录工具。</p></div>
+ </div>
+</section>
+
+<!-- SEVEN TRACKS -->
+<section id="tracks" class="wrap">
+ <div class="sh"><h2 data-i18n="sec_tracks">🌈 情绪消费七大赛道 × EACO</h2><div class="bar"></div>
+  <p data-i18n="sec_tracks_p">核心不是把情绪做成币来炒，而是把真实情绪消费、社群共创、创作者贡献和实体商户复购，做成链上可记录、可核验、可激励的会员体系。</p></div>
+ <div class="g3 grid" id="trackCards"></div>
+ <p style="text-align:center;font-size:.8rem;color:var(--muted);margin-top:18px" data-i18n="track_foot">定位：EACO（Solana SPL）仅作海外合规场景的生态权益凭证；eCNH（Token2022）用于境外商户记账与结算研究，须以真实贸易/服务为背景并经当地法律审核。</p>
+</section>
+
+<!-- TABLE -->
+<section id="table" class="wrap">
+ <div class="sh"><h2 data-i18n="sec_table">📋 七大赛道 × EACO 一页落地表</h2><div class="bar"></div>
+  <p data-i18n="sec_table_p">试点建议从重庆本地起步。成本/收入为"单店试点测算示意区间"，需实地调研校准，非承诺数据；KPI 验证"没有 EACO 是否跑得通"。</p></div>
+ <div class="tbl-wrap"><table>
+  <thead><tr><th data-i18n="th_track">赛道</th><th data-i18n="th_pilot">试点场景(店)</th><th data-i18n="th_cost">启动成本(示意)</th><th data-i18n="th_rev">收入来源</th><th data-i18n="th_kpi">核心 KPI</th><th data-i18n="th_risk">主要风险 / 红线</th></tr></thead>
+  <tbody id="tableBody"></tbody>
+ </table></div>
+</section>
+
+<!-- WEB3 LOOP -->
+<section id="web3" class="wrap">
+ <div class="sh"><h2 data-i18n="sec_web3">🔗 四层架构 · 90 天落地 · 红线</h2><div class="bar"></div>
+  <p data-i18n="sec_web3_p">链上只记录订单状态、核销、履约、签到、评价哈希、会员等级与贡献值；支付、身份、聊天、心理与位置等敏感数据一律留在链下。</p></div>
+ <div class="g4 grid" id="layerCards"></div>
+ <h3 style="margin:28px 0 14px;font-size:1.1rem" data-i18n="h_90">90 天落地顺序</h3>
+ <div class="steps" id="steps90"></div>
+ <h3 style="margin:28px 0 14px;font-size:1.1rem" data-i18n="h_core">核心闭环（不是买币→喊单→拉人）</h3>
+ <div class="flow" id="flowLoop"></div>
+ <h3 style="margin:28px 0 14px;font-size:1.1rem" data-i18n="h_red">五条红线</h3>
+ <div class="g3 grid" id="redLines"></div>
+ <div class="card" style="margin-top:22px;border-left:4px solid var(--brand)">
+  <h3 data-i18n="h_boss">老板版一句话</h3>
+  <p data-i18n="boss_line">七大赛道是流量入口，EACO 是社群权益和履约记录工具；先帮茶楼、宠物店、剧本杀和游戏工作室提高复购，再在境外合规场景里做激励，不靠喊单，不靠拉盘。</p>
+ </div>
+</section>
+
+<!-- INCOME -->
+<section id="income" class="wrap">
+ <div class="sh"><h2 data-i18n="sec_income">🧭 普通人如何建立真正的被动收入</h2><div class="bar"></div>
+  <p data-i18n="sec_income_p">真被动 = 资产或系统持续产出，且你不在场也能运转；伪被动 = 靠拉人头、资金盘、币价上涨接盘。下面是不喊单、可核验的路径。</p></div>
+ <div class="steps" id="incomeSteps"></div>
+ <div class="g2 grid" style="margin-top:18px">
+  <div class="card"><h3 data-i18n="inc_true">✅ 真被动收入来源</h3><p id="incTrue" style="font-size:.86rem;color:var(--muted)"></p></div>
+  <div class="card"><h3 data-i18n="inc_false">⛔ 伪被动（远离）</h3><p id="incFalse" style="font-size:.86rem;color:var(--muted)"></p></div>
+ </div>
+</section>
+
+<!-- MINDS -->
+<section id="minds" class="wrap">
+ <div class="sh"><h2 data-i18n="sec_minds">🧠 地球村 100 个高维正能量认知模型</h2><div class="bar"></div>
+  <p data-i18n="sec_minds_p">财商 FQ / 情商 EQ / 智商 IQ 三维心智模型。点选维度筛选，用于游戏事件、复盘与日常决策。模型为通用认知框架，非 EACO 收益承诺。</p></div>
+ <div class="mind-tools">
+  <button class="btn sm on" data-f="all" data-i18n="m_all">全部 100</button>
+  <button class="btn sm" data-f="FQ" data-i18n="m_fq">财商 FQ</button>
+  <button class="btn sm" data-f="EQ" data-i18n="m_eq">情商 EQ</button>
+  <button class="btn sm" data-f="IQ" data-i18n="m_iq">智商 IQ</button>
+  <input id="mindSearch" placeholder="搜索认知模型…" style="min-width:180px">
+ </div>
+ <div class="minds" id="mindGrid"></div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="wrap">
+ <div class="sh"><h2 data-i18n="sec_faq">❓ 本专题常见 100 问</h2><div class="bar"></div>
+  <p data-i18n="sec_faq_p">关于 EACO、情绪经济七大赛道、财商大富翁、被动收入、Web3 与合规红线的 100 个简单问答。点按问题展开答案，可按分类筛选或搜索关键词。</p></div>
+ <div class="faq-tools" id="faqCatBar"></div>
+ <div class="mind-tools">
+  <input id="faqSearch" placeholder="搜索问答…" style="min-width:200px">
+  <button class="btn sm" id="faqExpandAll" data-i18n="faq_expandall">展开全部</button>
+  <button class="btn sm" id="faqCollapseAll" data-i18n="faq_collapseall">收起全部</button>
+  <span id="faqCount" style="font-size:.8rem;color:var(--muted);align-self:center"></span>
+ </div>
+ <div class="faq-list" id="faqList"></div>
+</section>
+</main>
+
+<footer id="about">
+ <div class="wrap">
+  <div class="fg">
+   <div><h4 data-i18n="f_about">关于 EACO</h4>
+    <ul>
+     <li data-i18n="f_name">地球最好币 = EACO = E</li>
+     <li data-i18n="f_pos">Solana 链上「地球最好的 AI + RWA + Web3 代币」</li>
+     <li data-i18n="f_supply">总供应量：13.5 亿枚 · LP 10% 永久锁定</li>
+     <li data-i18n="f_four">EACO = 正能量 × 积极态度 × 全球协作 × 持续优化</li>
+     <li data-i18n="f_goal">五大目标：提升个体认知 · 提升组织效率 · 推动社会文明进步 · 促进地球可持续发展 · 融合 100 个认知模型</li>
+     <li><b data-i18n="f_principle0">最高原则：一切文明为人类文明服务，包括 EACO。</b></li>
+    </ul>
+   </div>
+   <div><h4 data-i18n="f_links">常用 10 个链接</h4><div class="links" id="linkList"></div></div>
+  </div>
+  <div class="principle" data-i18n="principle">e = 自然增长 · 长期复利 · 真实贡献。七大赛道是流量入口，EACO 是权益与履约记录工具；先跑通真实生意，再谈链上激励。</div>
+  <p class="disc" data-i18n="disclaimer">免责声明：本站为教育模拟与生态科普，不构成任何投资建议。加密资产波动剧烈，可能导致全部损失。EACO 单价（$1~$10）为游戏假设，非价格预测或收益承诺。请自行核实合约地址（CA），并遵守所在司法辖区的法律法规。链上激励仅来自商户营销预算、服务利润与 IP 收入，不靠币价上涨，也不靠新用户接盘。</p>
+  <p class="copy">EACO Emotion Economy · 地球村财商大富翁 · 静态单文件 · © 2026 · v0.1</p>
+ </div>
+</footer>
+
+<div id="toast"></div>
+<div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
+
+<script>
+/* ============ 10 LINKS (from official site) ============ */
+const LINKS=[
+ ["官网 · Earth's Best Coin","https://ucoingroup.github.io/earths-best-coin/"],
+ ["Solscan · Token 浏览器","https://solscan.io/token/DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH"],
+ ["OKLink · 链上查询","https://www.oklink.com/solana/token/DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH"],
+ ["Raydium · Swap","https://raydium.io/swap/?inputMint=sol&outputMint=DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH"],
+ ["Orca · 流动性池","https://www.orca.so/pools?tokens=DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH"],
+ ["Meteora · DAMM v2","https://app.meteora.ag/dammv2/H4P6RUcyQPG7yCrSyE51P4sfj32aTJC2qE86hodCH1Cc"],
+ ["Discord 社区","https://discord.gg/bWCDME9Pkc"],
+ ["GitHub 官方仓库","https://github.com/ucoingroup/earths-best-coin"],
+ ["EACO Web3 系列","https://ucoingroup.github.io/eaco-web3/"],
+ ["100 Ways to Wealth","https://ucoingroup.github.io/100WaysToWealth/"]
+];
+
+/* ============ 7 TRACKS ============ */
+const TRACKS=[
+ {n:"潮玩 · 谷子 · IP 收藏",why:"归属感、收集欲、晒图",can:"实体防伪凭证、会员积分、活动签到、共创投票、限量权益登记；二手只做信息与溯源",cant:"不做拉盘盲盒、不承诺升值、不发金融化盲盒",pilot:"潮玩店 / IP 快闪",cost:"￥2–6 万",rev:"会员积分、联名周边、活动票务",kpi:"复购率、签到率、共创投票参与",risk:"炒作盘 / 盲盒金融化",color:"#e2623c"},
+ {n:"宠物经济",why:"陪伴、被需要、治愈",can:"门店打卡、会员等级、寄养洗护复购、公益救助任务积分、宠物档案(链下)",cant:"不收集敏感隐私、不做「宠物币」投机",pilot:"宠物店 / 洗护寄养",cost:"￥3–8 万",rev:"洗护复购、寄养、会员年卡",kpi:"复购率、老带新比例",risk:"隐私外泄 / 宠物币投机",color:"#e08a2c"},
+ {n:"疗愈身心",why:"减压、安心、自我接纳",can:"课程出勤、打卡、社群志愿陪伴、好评与服务履约记录",cant:"不替代医疗、不做诊疗承诺、不诱导陪聊充值",pilot:"茶楼 + 颂钵/冥想工作室",cost:"￥2–5 万",rev:"课程、会员、团建专场",kpi:"出勤率、好评率、转介绍",risk:"心理/医疗红线、充值诱导",color:"#4f6b54"},
+ {n:"沉浸式体验",why:"在场感、共同记忆",can:"票务核销、到场纪念凭证(POAP 式)、拼团、老带新、场次共创、商户结算台账",cant:"不搞票券金融化、不做二级市场炒作",pilot:"剧本杀 / 脱口秀 / 露营",cost:"￥4–10 万",rev:"票务、拼团、场次共创分成",kpi:"到场核销率、老带新",risk:"票券炒作 / 黄牛金融化",color:"#9e2b25"},
+ {n:"香薰 · 茶饮 · 悦己消费",why:"即时放松、小确幸",can:"扫码打卡、复购任务、口味共创投票、门店联盟积分、供应链溯源",cant:"不搞「买奶茶挖矿」式高返泡沫",pilot:"香薰店 / 茶饮联盟",cost:"￥1–4 万",rev:"复购、联盟积分、联名",kpi:"复购频次、联盟活跃度",risk:"高返泡沫 / 供应链造假",color:"#b8860b"},
+ {n:"AI 情感陪伴 · AI 树洞",why:"随时有人回应、不孤单",can:"结合 EACO AI 网关：AI 角色、社群陪伴、学习打卡、创作者激励；对话与贡献可审计",cant:"不做色情诱导、情感操控、未成年人付费陷阱",pilot:"AI 陪伴小屋(线上)",cost:"￥3–8 万",rev:"会员订阅、创作者打赏、B 端授权",kpi:"留存率、打卡率、创作者贡献",risk:"未成年人 / 情感操控 / 隐私",color:"#6b5bb5"},
+ {n:"圈层社交 · 游戏代打 · 社群",why:"兄弟感、赢的快感、身份认同",can:"战队战绩、任务完成、履约、积分台账、内部权益、多语社群、海外华人连接",cant:"不做赌博、押输赢、资金盘、违规代练宣传",pilot:"游戏工作室 / 战队",cost:"￥2–6 万",rev:"会员、任务佣金、赛事",kpi:"任务履约率、社群活跃",risk:"赌博 / 资金盘 / 违规代练",color:"#2e9a83"}
+];
+
+const LAYERS=[
+ {n:"① 流量层 · 情绪入口",d:"解压打卡、治愈周末、潮玩同好会、宠物友好地图、AI 陪伴小屋；短视频/TG/Discord 引流，境内不宣传虚拟币。"},
+ {n:"② 场景层 · 实体商户",d:"重庆本地试点：茶楼、足疗、香薰店、剧本杀、宠物店、游戏工作室；每店只解决一个问题——复购、老带新或会员留存。"},
+ {n:"③ 中台层 · EACO 工具箱",d:"打卡、任务、积分、会员卡、纪念凭证、投票、评价哈希、商户台账、AI 网关；规则写清：能兑什么、有效期、是否可转、有无现金价值。"},
+ {n:"④ 境外层 · 合规放大",d:"在允许地区做会员、创作者激励与跨境华人社群；与 RWA 联动（门店营收/IP 授权合规结构），但不把消费本身代币化。"}
+];
+const STEPS90=[
+ "第 1 步 · 先跑无币版：普通会员积分、打卡表、商户台账；验证复购率、客单价、老带新、单店利润。没有 EACO 也跑得通才对。",
+ "第 2 步 · 做一个样板：选剧本杀/茶楼+疗愈社交、宠物友好门店联盟，或游戏战队积分；只做一个城市、一个圈层、100 个种子用户。",
+ "第 3 步 · 接入链上记录：履约、核销、纪念凭证上链；积分先做成不可随意转让的权益；境外主体再评估 EACO 激励发放。",
+ "第 4 步 · AI 网关联动：情绪陪伴+学习+社群运营助手；完成情绪日记、冥想打卡、志愿服务后获得积分；EACO AI 学院负责培训与多语客服。"
+];
+const FLOW=["线下/线上真实服务","完成任务","获得会员积分/权益","兑换服务·周边·资格","复购与老带新","真实消费数据+商户联盟"];
+const REDS=[
+ "境内红线：不做 SOL/EACO 线下路演、不公开喊单、不搞交易引流、不承诺收益、不做代投与拉人头返佣。",
+ "产品红线：不把心理咨询、自杀干预、医疗疗愈包装成链上项目；不做未成年人盲盒、打赏与陪聊套路。",
+ "经济模型红线：EACO 不靠新用户接盘；激励来自商户营销预算、服务利润与 IP 收入，不靠币价上涨。",
+ "隐私红线：聊天、心理状态、位置、人脸留在链下，做加密、最小化与权限控制。",
+ "叙事红线：可讲「自然增长、长期复利、真实贡献」，不讲暴富、稳涨、宇宙能量买单。"
+];
+const INC_STEPS=[
+ "先分清资产与负债：资产把钱放进你口袋（出租房、版税、自动化业务、分红股权），负债把钱拿走（消费贷、闲置囤货、炒作仓位）。",
+ "守住现金流：留 6–12 个月应急金，先还高息负债，用「先支付自己」把收入的一部分固定投入资产。",
+ "打造一项可变现技能：写作、设计、编程、教学、咨询——技能是被动收入的源头，AI 工具放大产能。",
+ "把技能产品化：一次生产、多次销售（课程、模板、书、软件、IPA/音源、社群订阅），从「卖时间」转向「卖产品」。",
+ "用内容积累长期流量：公开创作形成可复利的搜索与信任资产；渠道属于你自己，不依赖单一平台。",
+ "小额、分散、长期投入真实资产：指数基金、 REITs、小生意股权、IP 授权；用复利和时间做朋友，拒绝暴富叙事。",
+ "建立系统与自动化：SOP、外包、工具与代理，让业务在你不在场时也能运转——这才是「被动」。",
+ "用 EACO 记录贡献而非炒作：在合规场景里，把会员权益、UGC 贡献、创作者打赏做成可核验记录；激励来自真实服务利润。"
+];
+const INC_TRUE="版税与知识产权、股息与基金分红、出租物业、自动化电商/内容、自营小生意的系统化利润、联盟营销长尾。共同点：一次建设，持续产出，可核验、可复制。";
+const INC_FALSE="拉人头返佣、资金盘、承诺固定收益、借钱炒币、代投、盲盒金融化、靠新人接盘的「静态收益」。共同点：收益来自后来者的本金，崩塌只是时间问题。";
+
+/* ============ 100 MIND MODELS ============ */
+const MINDS=[
+ ["FQ","复利效应","时间×稳定回报，长期投入远胜短期追涨。"],
+ ["FQ","现金流为王","利润是观点，现金流是事实。"],
+ ["FQ","资产 vs 负债","资产把钱带进来，负债把钱带出去。"],
+ ["FQ","先支付自己","收入到手先投入资产，再支付开销。"],
+ ["FQ","安全边际","买入留出缓冲，假设永远比想象更差。"],
+ ["FQ","机会成本","每个选择都在放弃另一个选择的价值。"],
+ ["FQ","风险回报对称","高收益必然伴随高风险，天上不会掉馅饼。"],
+ ["FQ","分散配置","不把全部身家押在单一标的或单一赛道。"],
+ ["FQ","长期主义","用 10 年尺度思考，降低短期噪音干扰。"],
+ ["FQ","反脆弱","构建从波动中受益的结构，而非只求稳定。"],
+ ["FQ","第二层思维","别人看到的表象之外，再想一步会怎样。"],
+ ["FQ","能力圈","只在真正懂的领域下注，不懂就不碰。"],
+ ["FQ","价值投资","价格是你付出的，价值是你得到的。"],
+ ["FQ","时间价值","今天的钱比未来的钱更值钱。"],
+ ["FQ","通胀意识","让资产增速跑赢货币购买力下降。"],
+ ["FQ","复利频率","越早开始、越少中断，曲线越陡。"],
+ ["FQ","被动收入优先","把精力投向能自动产出现金流的结构。"],
+ ["FQ","资产负债表思维","定期盘点净资产，而非只看账户余额。"],
+ ["FQ","边际效用","最后一单位的满足感递减，避免过量消费。"],
+ ["FQ","沉没成本","已花掉的收不回，决策只看未来收益。"],
+ ["FQ","心理账户","别把「意外之财」看得比工资更轻。"],
+ ["FQ","损失厌恶","亏损的痛约为等量收益的喜悦两倍。"],
+ ["FQ","确认偏误","主动寻找反方证据，别只听想听的。"],
+ ["FQ","锚定效应","先入为主的数字会扭曲你的估值。"],
+ ["FQ","周期性","繁荣与衰退循环，避免在顶部加杠杆。"],
+ ["FQ","供需定价","价格由边际买家决定，理解稀缺性。"],
+ ["FQ","规模效应","摊薄固定成本，让单位成本随量下降。"],
+ ["FQ","网络效应","用户越多价值越高，赢家通吃需警惕。"],
+ ["FQ","护城河","品牌、成本、网络、牌照构成长期壁垒。"],
+ ["FQ","品牌溢价","信任与认知让用户愿意多付一点。"],
+ ["FQ","复购飞轮","真实复购比一次性流量更值钱。"],
+ ["FQ","单位经济模型","先算清一单赚不赚钱，再谈规模。"],
+ ["FQ","现金流折现","未来收入折算到今天才有可比性。"],
+ ["FQ","合规意识","收益必须来自真实服务，而非币价上涨。"],
+ ["EQ","情绪觉察","先命名情绪，才能管理情绪。"],
+ ["EQ","延迟满足","为更大的长期回报忍住即时诱惑。"],
+ ["EQ","同理心","站在对方处境理解，而非急于评判。"],
+ ["EQ","非暴力沟通","观察—感受—需要—请求，少指责多表达。"],
+ ["EQ","边界感","清晰表达能接受与不能接受的事。"],
+ ["EQ","主动倾听","先听懂，再回应；多数争执源于没被听见。"],
+ ["EQ","正向反馈","具体而真诚的赞美，强化好行为。"],
+ ["EQ","成长型思维","把挑战看作成长机会，而非能力判决。"],
+ ["EQ","自我关怀","像对待好朋友一样对待低谷中的自己。"],
+ ["EQ","感恩练习","记录值得感激的小事，提升幸福感基线。"],
+ ["EQ","情绪粒度","越精细地区分情绪，越能精准应对。"],
+ ["EQ","认知重评","换一个角度解读同一件事，情绪随之改变。"],
+ ["EQ","复原力","跌倒后恢复的速度，比不跌倒更现实。"],
+ ["EQ","信任账户","长期可靠的小事，累积成信任余额。"],
+ ["EQ","双赢思维","寻找让各方都受益的方案，而非零和。"],
+ ["EQ","真诚的影响力","可信度来自一致与透明，而非话术。"],
+ ["EQ","社群归属感","被需要与被接纳，是强大而健康的动机。"],
+ ["EQ","建设性冲突","对事不对人，把分歧变成改进。"],
+ ["EQ","情绪传染管理","远离持续消耗你的人，靠近照亮你的人。"],
+ ["EQ","自我激励","用内在目标驱动，而非只在外部压力下行动。"],
+ ["EQ","元情绪","对情绪本身保持觉察，不被情绪绑架。"],
+ ["EQ","心理安全","在安全的环境里，人才能坦诚与创造。"],
+ ["EQ","共情式领导","先理解人，再谈绩效，团队更有韧性。"],
+ ["EQ","拒绝的能力","有边界的「不」，保护你的时间与能量。"],
+ ["EQ","脆弱的力量","适度示弱反而建立真实连接。"],
+ ["EQ","积极框架","同一杯水，看到「还有半杯」而非「只剩半杯」。"],
+ ["EQ","价值观对齐","做与内心价值观一致的事，减少内耗。"],
+ ["EQ","关系复利","长期经营的关系，会在关键时刻回馈你。"],
+ ["EQ","宽恕","放下怨恨是给自己松绑，不是纵容对方。"],
+ ["EQ","幽默感","用轻松化解紧张，是高级的情绪调节。"],
+ ["EQ","耐心","重要的事都有延迟，急着要反而得不到。"],
+ ["EQ","好奇心","以好奇代替评判，打开更多可能。"],
+ ["EQ","臣服与接纳","接纳无法改变的，专注可以影响的。"],
+ ["IQ","第一性原理","拆解到最基本事实，再重新推导。"],
+ ["IQ","奥卡姆剃刀","如无必要，勿增实体；简单解释更可能正确。"],
+ ["IQ","奥德修斯契约","预先设好约束，未来抵不住诱惑时保护自己。"],
+ ["IQ","概率思维","用可能性与期望值思考，而非绝对判断。"],
+ ["IQ","贝叶斯更新","拿到新证据就修正信念，而非死守旧结论。"],
+ ["IQ","系统思维","看见要素之间的相互作用与反馈，而非孤立事件。"],
+ ["IQ","二阶思维","不仅想直接后果，还想后果的后果。"],
+ ["IQ","心智模型网格","多模型交叉验证，避免单一视角盲区。"],
+ ["IQ","批判性思维","区分事实、观点与论证，检查证据质量。"],
+ ["IQ","结构化拆解","把复杂问题拆成可管理的子问题。"],
+ ["IQ","费曼学习法","能用简单语言讲清楚，才算真正理解。"],
+ ["IQ","间隔重复","分散复习比临时突击记得更牢。"],
+ ["IQ","主动回忆","合上资料主动回想，比反复阅读更有效。"],
+ ["IQ","番茄工作法","专注 25 分钟后短休，维持高质量注意力。"],
+ ["IQ","深度工作","留给高认知负荷任务整块不被打扰的时间。"],
+ ["IQ","二八法则","80% 结果常来自 20% 原因，优先做高杠杆的事。"],
+ ["IQ","金字塔原理","结论先行，以上统下，分组归类。"],
+ ["IQ","六顶思考帽","分角色切换视角，避免混在一起争论。"],
+ ["IQ","思维导图","用放射状结构呈现关联，激发联想。"],
+ ["IQ","设计思维","以人为中心，共情—定义—构思—原型—测试。"],
+ ["IQ","逆向思维","反过来想：如何确保失败，然后避开它。"],
+ ["IQ","假设驱动","先写清可证伪的假设，再设计验证。"],
+ ["IQ","最小可行","用最小成本做出可验证版本，快速迭代。"],
+ ["IQ","反馈回路","建立短周期反馈，让错误尽快暴露。"],
+ ["IQ","数据素养","理解数据来源、口径与偏差，不被数字迷惑。"],
+ ["IQ","因果推断","相关不等于因果，警惕混淆变量。"],
+ ["IQ","模拟推演","先在虚拟沙盘试错，再在现实中执行。"],
+ ["IQ","元认知","思考自己的思考，监控理解是否到位。"],
+ ["IQ","跨域迁移","把一个领域的模型搬到另一个领域使用。"],
+ ["IQ","模式识别","在噪音中发现重复结构，提前预判。"],
+ ["IQ","抽象能力","剥离细节抓住本质，提升可迁移性。"],
+ ["IQ","复杂度管理","用分层与模块化，控制系统的认知负荷。"],
+ ["IQ","权衡取舍","资源有限，任何选择都是放弃；明确优先级。"]
+];
+
+/* ============ I18N ============ */
+const LANG_GROUPS={
+ global:[["zh","中文"],["en","English"],["es","Español"],["fr","Français"],["ar","العربية"],["ru","Русский"]],
+ neighbors:[["ja","日本語 · 日本"],["ko","한국어 · 朝鲜/韩国"],["mn","Монгол · 蒙古"],["kk","Қазақша · 哈萨克斯坦"],["ky","Кыргызча · 吉尔吉斯斯坦"],["tg","Тоҷикӣ · 塔吉克斯坦"],["fa","دری · 阿富汗"],["ur","اردو · 巴基斯坦"],["hi","हिन्दी · 印度"],["ne","नेपाली · 尼泊尔"],["dz","རྫོང་ཁ · 不丹"],["my","မြန်မာ · 缅甸"],["lo","ລາວ · 老挝"],["vi","Tiếng Việt · 越南"],["th","ไทย · 泰国"],["ms","Bahasa Melayu · 马来西亚/文莱"],["id","Bahasa Indonesia · 印尼"],["fil","Filipino · 菲律宾"],["km","ខ្មែរ · 柬埔寨"],["bn","বাংলা · 孟加拉"],["si","සිංහල · 斯里兰卡"],["tet","Tetum · 东帝汶"]],
+ ports:[["zh-manzhouli","满洲里口岸 · 中俄"],["zh-suifenhe","绥芬河口岸 · 中俄"],["zh-dandong","丹东口岸 · 中朝"],["zh-hunchun","珲春口岸 · 中俄朝"],["zh-erenhot","二连浩特 · 中蒙"],["zh-horgos","霍尔果斯 · 中哈"],["zh-alashankou","阿拉山口 · 中哈"],["zh-ruili","瑞丽口岸 · 中缅"],["zh-hekou","河口口岸 · 中越"],["zh-pingxiang","凭祥口岸 · 中越"],["zh-dongxing","东兴口岸 · 中越"],["zh-shenzhen","深圳口岸 · 粤/EN"],["zh-xiamen","厦门口岸 · 闽/EN"],["zh-chongqing","重庆 · 西部陆海新通道"]]
+};
+// Full dictionaries for 6 global languages; core dictionaries for others (fallback to en).
+const I18N={
+ zh:{logo_sub:"地球村财商大富翁 · 正能量闭环",nav_game:"财商大富翁",nav_spend:"花钱方案",nav_tracks:"七大赛道",nav_table:"落地表",nav_web3:"Web3 闭环",nav_income:"被动收入",nav_minds:"100 认知",nav_faq:"常见100问",nav_about:"EACO 信息",hero_kick:"EACO × 情绪经济 × 财商教育",hero_title:"地球村财商大富翁",hero_lead:"用 EACO 把真实的情绪消费、社群共创与实体商户复购，做成链上可记录、可核验、可激励的会员体系 —— 先在虚拟世界练好财商，再到现实世界建立真正的被动收入。",cta_play:"▶ 开始游戏",cta_tracks:"七大赛道 →",copy:"复制",ca_warn:"总供应量 13.5 亿枚 · LP 10% 永久锁定 · EACO = 正能量 × 积极态度 × 全球协作 × 持续优化",sec_game:"🎲 财商大富翁 · EACO Tycoon",sec_game_p:"参考 Cashflow、monopoly-money、Broke.io 等优秀开源大富翁玩法：掷骰、买资产、收租、控支出，在有限年限内把 EACO 从「花掉」变成「生钱」。单人沙盘，纯模拟，不构成投资建议。",f_role:"人物角色",f_budget:"初始 EACO",f_price:"假设单价",f_years:"花完年限",f_start:"开始新局",roll:"🎲 掷骰前进",buy:"买入资产",skip:"放弃",ledger:"账本 / 现金流",st_cash:"EACO 余额",st_asset:"资产估值(EACO)",st_passive:"季度被动收入",st_expense:"季度生活支出",st_net:"净资产(USD)",st_free:"财务自由度",dim_fq:"财商 FQ",dim_eq:"情商 EQ",dim_iq:"智商 IQ",g_log:"决策日志",log_start:"点「开始新局」并掷骰，开始你的财商之旅。",sec_spend:"💰 500 万 ~ 5000 万 EACO，1~10 年怎么花？",sec_spend_p:"同一笔钱，年限不同，策略完全不同。核心不是「花光」，而是把 EACO 配置成能持续产生现金流的资产与认知。下面为推演模型（假设单价可切换），非价格预测、非收益承诺。",alloc_title:"推荐配置比例",proj_title:"推演结果（模型测算）",proj_spent:"累计投入/花出",proj_passive:"第 N 年被动收入",proj_net:"期末净资产(USD)",proj_free:"是否覆盖支出",proj_note:"模型假设：被动收入资产年化产出 8%~12%（示意值），认知/健康投入提升长期收入能力。实际结果取决于真实经营，EACO 只是权益记录工具。",sec_tracks:"🌈 情绪消费七大赛道 × EACO",sec_tracks_p:"核心不是把情绪做成币来炒，而是把真实情绪消费、社群共创、创作者贡献和实体商户复购，做成链上可记录、可核验、可激励的会员体系。",track_foot:"定位：EACO（Solana SPL）仅作海外合规场景的生态权益凭证；eCNH（Token2022）用于境外商户记账与结算研究，须以真实贸易/服务为背景并经当地法律审核。",sec_table:"📋 七大赛道 × EACO 一页落地表",sec_table_p:"试点建议从重庆本地起步。成本/收入为「单店试点测算示意区间」，需实地调研校准，非承诺数据；KPI 验证「没有 EACO 是否跑得通」。",th_track:"赛道",th_pilot:"试点场景(店)",th_cost:"启动成本(示意)",th_rev:"收入来源",th_kpi:"核心 KPI",th_risk:"主要风险 / 红线",sec_web3:"🔗 四层架构 · 90 天落地 · 红线",sec_web3_p:"链上只记录订单状态、核销、履约、签到、评价哈希、会员等级与贡献值；支付、身份、聊天、心理与位置等敏感数据一律留在链下。",h_90:"90 天落地顺序",h_core:"核心闭环（不是买币→喊单→拉人）",h_red:"五条红线",h_boss:"老板版一句话",boss_line:"七大赛道是流量入口，EACO 是社群权益和履约记录工具；先帮茶楼、宠物店、剧本杀和游戏工作室提高复购，再在境外合规场景里做激励，不靠喊单，不靠拉盘。",sec_income:"🧭 普通人如何建立真正的被动收入",sec_income_p:"真被动 = 资产或系统持续产出，且你不在场也能运转；伪被动 = 靠拉人头、资金盘、币价上涨接盘。下面是不喊单、可核验的路径。",inc_true:"✅ 真被动收入来源",inc_false:"⛔ 伪被动（远离）",sec_minds:"🧠 地球村 100 个高维正能量认知模型",sec_minds_p:"财商 FQ / 情商 EQ / 智商 IQ 三维心智模型。点选维度筛选，用于游戏事件、复盘与日常决策。模型为通用认知框架，非 EACO 收益承诺。",sec_faq:"❓ 本专题常见 100 问",sec_faq_p:"关于 EACO、情绪经济七大赛道、财商大富翁、被动收入、Web3 与合规红线的 100 个简单问答。点按问题展开答案，可按分类筛选或搜索关键词。",faq_expandall:"展开全部",faq_collapseall:"收起全部",m_all:"全部 100",m_fq:"财商 FQ",m_eq:"情商 EQ",m_iq:"智商 IQ",f_about:"关于 EACO",f_links:"常用 10 个链接",f_name:"地球最好币 = EACO = E",f_pos:"Solana 链上「地球最好的 AI + RWA + Web3 代币」",f_supply:"总供应量：13.5 亿枚 · LP 10% 永久锁定",f_four:"EACO = 正能量 × 积极态度 × 全球协作 × 持续优化",f_goal:"五大目标：提升个体认知 · 提升组织效率 · 推动社会文明进步 · 促进地球可持续发展 · 融合 100 个认知模型",f_principle0:"最高原则：一切文明为人类文明服务，包括 EACO。",principle:"e = 自然增长 · 长期复利 · 真实贡献。七大赛道是流量入口，EACO 是权益与履约记录工具；先跑通真实生意，再谈链上激励。",disclaimer:"免责声明：本站为教育模拟与生态科普，不构成任何投资建议。加密资产波动剧烈，可能导致全部损失。EACO 单价（$1~$10）为游戏假设，非价格预测或收益承诺。请自行核实合约地址（CA），并遵守所在司法辖区的法律法规。链上激励仅来自商户营销预算、服务利润与 IP 收入，不靠币价上涨，也不靠新用户接盘。"},
+ en:{logo_sub:"Earth Village Tycoon · Positive-sum loop",nav_game:"Tycoon Game",nav_spend:"Spend Plan",nav_tracks:"7 Tracks",nav_table:"Landing Table",nav_web3:"Web3 Loop",nav_income:"Passive Income",nav_minds:"100 Models",nav_faq:"100 FAQs",nav_about:"EACO Info",hero_kick:"EACO × Emotion Economy × Financial Literacy",hero_title:"Earth Village Tycoon",hero_lead:"Use EACO to turn real emotional spending, community co-creation and merchant repeat purchases into an on-chain, verifiable, incentivized membership system — master financial literacy in a virtual world, then build real passive income in the real one.",cta_play:"▶ Play Now",cta_tracks:"7 Tracks →",copy:"Copy",ca_warn:"Total supply 1.35B · LP 10% permanently locked · EACO = Positive Energy × Positive Mindset × Global Collaboration × Continuous Optimization",sec_game:"🎲 Tycoon Game · EACO Tycoon",sec_game_p:"Inspired by open-source classics (Cashflow, monopoly-money, Broke.io): roll, buy assets, collect rent, control spending, and turn EACO from 'spent' into 'earning' within a time limit. Single-player simulation; not investment advice.",f_role:"Character",f_budget:"Starting EACO",f_price:"Assumed price",f_years:"Horizon",f_start:"New Game",roll:"🎲 Roll",buy:"Buy Asset",skip:"Skip",ledger:"Ledger / Cashflow",st_cash:"EACO balance",st_asset:"Asset value (EACO)",st_passive:"Quarterly passive income",st_expense:"Quarterly expenses",st_net:"Net worth (USD)",st_free:"Financial freedom",dim_fq:"FQ",dim_eq:"EQ",dim_iq:"IQ",g_log:"Decision log",log_start:"Press 'New Game' and roll to begin your journey.",sec_spend:"💰 5M–50M EACO: how to spend over 1–10 years?",sec_spend_p:"Same money, different horizons, different strategies. The point isn't to 'spend it all' but to allocate EACO into cash-flowing assets and cognition. Model projection (price switchable), not a price forecast or return promise.",alloc_title:"Recommended allocation",proj_title:"Projection (model)",proj_spent:"Total deployed",proj_passive:"Year-N passive income",proj_net:"End net worth (USD)",proj_free:"Covers expenses?",proj_note:"Model assumes 8%–12% annual yield on passive assets (illustrative); cognition/health investment raises long-term earning power. Real results depend on real business; EACO is only a rights ledger.",sec_tracks:"🌈 7 Emotional-Spending Tracks × EACO",sec_tracks_p:"The point is NOT to tokenize emotions for speculation, but to make real emotional spending, community co-creation, creator contributions and merchant repeat purchases recordable, verifiable and incentivizable on-chain.",track_foot:"Positioning: EACO (Solana SPL) is only an ecosystem rights credential in compliant overseas scenarios; eCNH (Token2022) is for overseas merchant bookkeeping/settlement research, backed by real trade/services and local legal review.",sec_table:"📋 7 Tracks × EACO One-Page Table",sec_table_p:"Pilot in Chongqing. Cost/revenue are illustrative single-store estimates needing field validation, not commitments; KPIs test 'does it work without EACO?'.",th_track:"Track",th_pilot:"Pilot (store)",th_cost:"Startup cost",th_rev:"Revenue",th_kpi:"Core KPI",th_risk:"Risks / Red lines",sec_web3:"🔗 4 Layers · 90-Day Rollout · Red Lines",sec_web3_p:"On-chain only: order status, redemption, fulfillment, check-in, review hash, membership tier, contribution. Payments, identity, chat, psychology and location stay off-chain.",h_90:"90-Day Rollout",h_core:"Core Loop (not buy→hype→recruit)",h_red:"Five Red Lines",h_boss:"One-liner for the Boss",boss_line:"The 7 tracks are the traffic entry; EACO is the rights and fulfillment ledger. First help teahouses, pet stores, escape rooms and game studios lift repeat purchases, then do incentives in compliant overseas scenarios — no hype, no price pumping.",sec_income:"🧭 How Ordinary People Build Real Passive Income",sec_income_p:"Real passive = assets/systems producing income even when you're absent; fake passive = recruiting, Ponzi, or relying on price gains. Below is a verifiable, no-hype path.",inc_true:"✅ Real passive sources",inc_false:"⛔ Fake passive (avoid)",sec_minds:"🧠 100 High-Dimensional Positive Cognitive Models",sec_minds_p:"FQ / EQ / IQ mental models. Filter by dimension; used in game events and reviews. These are general frameworks, not EACO return promises.",sec_faq:"❓ Top 100 FAQs",sec_faq_p:"100 simple Q&As about EACO, the 7 emotion-economy tracks, the tycoon game, passive income, Web3 and compliance red lines. Click a question to expand; filter by category or search.",faq_expandall:"Expand all",faq_collapseall:"Collapse all",m_all:"All 100",m_fq:"FQ",m_eq:"EQ",m_iq:"IQ",f_about:"About EACO",f_links:"10 Common Links",f_name:"Earth's Best Coin = EACO = E",f_pos:"Earth's best AI + RWA + Web3 coin on Solana",f_supply:"Total supply 1.35B · LP 10% permanently locked",f_four:"EACO = Positive Energy × Positive Mindset × Global Collaboration × Continuous Optimization",f_goal:"Five goals: raise individual cognition · raise organizational efficiency · advance social civilization · promote sustainable Earth development · integrate 100 cognitive models",f_principle0:"Highest principle: all civilization serves human civilization, including EACO.",principle:"e = natural growth · long-term compounding · real contribution. The 7 tracks are traffic; EACO is the rights and fulfillment ledger. Make the real business work first.",disclaimer:"Disclaimer: This site is educational simulation and ecosystem information, not investment advice. Crypto assets are volatile and can result in total loss. EACO price ($1–$10) is a game assumption, not a price forecast or return promise. Verify the contract address (CA) yourself and comply with local laws. On-chain incentives come only from merchant marketing budgets, service profits and IP revenue — not from price increases or new users buying in."},
+ es:{logo_sub:"Earth Village Tycoon · Bucle positivo",nav_game:"Juego",nav_spend:"Plan de gasto",nav_tracks:"7 Vías",nav_table:"Tabla",nav_web3:"Ciclo Web3",nav_income:"Ingresos pasivos",nav_minds:"100 Modelos",nav_about:"Info EACO",hero_kick:"EACO × Economía Emocional × Educación Financiera",hero_title:"Earth Village Tycoon",hero_lead:"Usa EACO para convertir el consumo emocional real, la co-creación comunitaria y la recompra de comercios en un sistema de membresía registrable, verificable e incentivado en cadena.",cta_play:"▶ Jugar",cta_tracks:"7 Vías →",copy:"Copiar",ca_warn:"Oferta total 1.350 millones · LP 10% bloqueada permanentemente · EACO = Energía Positiva × Mentalidad Positiva × Colaboración Global × Optimización Continua",sec_game:"🎲 Juego de Cultura Financiera",sec_game_p:"Inspirado en clásicos de código abierto: lanza dados, compra activos, cobra rentas y controla gastos. Simulación individual; no es asesoramiento de inversión.",f_role:"Personaje",f_budget:"EACO inicial",f_price:"Precio supuesto",f_years:"Plazo",f_start:"Nueva partida",roll:"🎲 Lanzar",buy:"Comprar activo",skip:"Pasar",ledger:"Libro / Flujo de caja",st_cash:"Saldo EACO",st_asset:"Valor de activos",st_passive:"Ingreso pasivo trimestral",st_expense:"Gastos trimestrales",st_net:"Patrimonio neto (USD)",st_free:"Libertad financiera",dim_fq:"FQ",dim_eq:"EQ",dim_iq:"IQ",g_log:"Registro de decisiones",log_start:"Pulsa «Nueva partida» y lanza los dados.",sec_spend:"💰 5M–50M EACO: ¿cómo gastarlos en 1–10 años?",sec_spend_p:"No se trata de «gastarlo todo», sino de asignar EACO a activos que generan flujo de caja y a cognición.",alloc_title:"Asignación recomendada",proj_title:"Proyección (modelo)",proj_spent:"Total invertido",proj_passive:"Ingreso pasivo año N",proj_net:"Patrimonio final (USD)",proj_free:"¿Cubre gastos?",proj_note:"Modelo ilustrativo; los resultados reales dependen de negocios reales. EACO es solo un libro de derechos.",sec_tracks:"🌈 7 Vías del Consumo Emocional × EACO",sec_tracks_p:"No se trata de tokenizar emociones para especular, sino de hacer registrable y verificable el consumo real.",track_foot:"EACO (SPL) es solo credencial de derechos en escenarios合规 en el exterior; eCNH (Token2022) para contabilidad de comercios.",sec_table:"📋 Tabla de 7 Vías × EACO",sec_table_p:"Piloto en Chongqing. Costes e ingresos son estimaciones ilustrativas que requieren validación.",th_track:"Vía",th_pilot:"Piloto",th_cost:"Coste",th_rev:"Ingresos",th_kpi:"KPI",th_risk:"Riesgos / Líneas rojas",sec_web3:"🔗 4 Capas · 90 Días · Líneas Rojas",sec_web3_p:"En cadena solo: pedidos, canje, cumplimiento, check-in, hash de reseña, nivel, contribución.",h_90:"Despliegue en 90 días",h_core:"Ciclo central",h_red:"Cinco líneas rojas",h_boss:"Frase para el jefe",boss_line:"Las 7 vías son la entrada de tráfico; EACO es el libro de derechos. Primero ayuda a las tiendas a aumentar la recompra.",sec_income:"🧭 Cómo crear ingresos pasivos reales",sec_income_p:"Pasivo real = activos/sistemas que producen sin ti; pasivo falso = reclutamiento o esquemas piramidales.",inc_true:"✅ Fuentes pasivas reales",inc_false:"⛔ Pasivo falso (evitar)",sec_minds:"🧠 100 Modelos Cognitivos Positivos",sec_minds_p:"Modelos mentales FQ / EQ / IQ para eventos del juego y decisiones diarias.",m_all:"Todos 100",m_fq:"FQ",m_eq:"EQ",m_iq:"IQ",f_about:"Sobre EACO",f_links:"10 Enlaces",f_name:"Earth's Best Coin = EACO = E",f_pos:"La mejor moneda IA + RWA + Web3 en Solana",f_supply:"Oferta 1.350M · LP 10% bloqueada",f_four:"EACO = Energía Positiva × Mentalidad Positiva × Colaboración Global × Optimización Continua",f_goal:"Cinco objetivos: elevar la cognición individual · la eficiencia organizacional · avanzar la civilización · el desarrollo sostenible · integrar 100 modelos cognitivos",f_principle0:"Principio supremo: toda civilización sirve a la civilización humana, incluido EACO.",principle:"e = crecimiento natural · interés compuesto · contribución real.",disclaimer:"Aviso: sitio educativo, no asesoramiento de inversión. Los criptoactivos son volátiles. El precio de EACO ($1–$10) es supuesto del juego. Verifica el contrato (CA) y cumple la ley local."},
+ fr:{logo_sub:"Earth Village Tycoon · Boucle positive",nav_game:"Jeu",nav_spend:"Plan de dépense",nav_tracks:"7 Voies",nav_table:"Tableau",nav_web3:"Boucle Web3",nav_income:"Revenus passifs",nav_minds:"100 Modèles",nav_about:"Info EACO",hero_kick:"EACO × Économie Émotionnelle × Éducation Financière",hero_title:"Earth Village Tycoon",hero_lead:"Utilisez EACO pour transformer la consommation émotionnelle réelle, la co-création communautaire et la fidélisation des commerçants en un système de fidélité enregistrable et vérifiable on-chain.",cta_play:"▶ Jouer",cta_tracks:"7 Voies →",copy:"Copier",ca_warn:"Offre totale 1,35 milliard · LP 10% verrouillée à vie · EACO = Énergie Positive × État d'Esprit Positif × Collaboration Mondiale × Optimisation Continue",sec_game:"🎲 Jeu de Culture Financière",sec_game_p:"Inspiré des classiques open source : lancez, achetez des actifs, percevez des loyers, contrôlez les dépenses. Simulation solo ; pas un conseil en investissement.",f_role:"Personnage",f_budget:"EACO initial",f_price:"Prix supposé",f_years:"Durée",f_start:"Nouvelle partie",roll:"🎲 Lancer",buy:"Acheter actif",skip:"Passer",ledger:"Registre / Flux de trésorerie",st_cash:"Solde EACO",st_asset:"Valeur des actifs",st_passive:"Revenu passif trimestriel",st_expense:"Dépenses trimestrielles",st_net:"Valeur nette (USD)",st_free:"Liberté financière",dim_fq:"FQ",dim_eq:"EQ",dim_iq:"IQ",g_log:"Journal des décisions",log_start:"Appuyez sur « Nouvelle partie » et lancez.",sec_spend:"💰 5M–50M EACO : comment dépenser sur 1–10 ans ?",sec_spend_p:"Il ne s'agit pas de « tout dépenser » mais d'allouer EACO à des actifs générant des flux de trésorerie et à la cognition.",alloc_title:"Allocation recommandée",proj_title:"Projection (modèle)",proj_spent:"Total investi",proj_passive:"Revenu passif année N",proj_net:"Valeur nette finale (USD)",proj_free:"Couvre les dépenses ?",proj_note:"Modèle illustratif ; les résultats réels dépendent d'activités réelles. EACO n'est qu'un registre de droits.",sec_tracks:"🌈 7 Voies de Consommation Émotionnelle × EACO",sec_tracks_p:"Pas de tokenisation des émotions pour spéculer, mais rendre la consommation réelle enregistrable et vérifiable.",track_foot:"EACO (SPL) est uniquement un titre de droits dans des scénarios conformes à l'étranger ; eCNH (Token2022) pour la comptabilité marchande.",sec_table:"📋 Tableau 7 Voies × EACO",sec_table_p:"Pilote à Chongqing. Coûts et revenus sont des estimations illustratives à valider.",th_track:"Voie",th_pilot:"Pilote",th_cost:"Coût",th_rev:"Revenus",th_kpi:"KPI",th_risk:"Risques / Lignes rouges",sec_web3:"🔗 4 Couches · 90 Jours · Lignes Rouges",sec_web3_p:"On-chain uniquement : commandes, validation, exécution, check-in, hash d'avis, niveau, contribution.",h_90:"Déploiement en 90 jours",h_core:"Boucle centrale",h_red:"Cinq lignes rouges",h_boss:"Phrase pour le patron",boss_line:"Les 7 voies sont l'entrée de trafic ; EACO est le registre des droits et de l'exécution.",sec_income:"🧭 Construire de vrais revenus passifs",sec_income_p:"Passif réel = actifs/systèmes qui produisent sans vous ; passif faux = recrutement ou pyramide.",inc_true:"✅ Sources passives réelles",inc_false:"⛔ Passif faux (à éviter)",sec_minds:"🧠 100 Modèles Cognitifs Positifs",sec_minds_p:"Modèles mentaux FQ / EQ / IQ pour les événements du jeu et les décisions.",m_all:"Tous 100",m_fq:"FQ",m_eq:"EQ",m_iq:"IQ",f_about:"À propos d'EACO",f_links:"10 Liens",f_name:"Earth's Best Coin = EACO = E",f_pos:"La meilleure pièce IA + RWA + Web3 sur Solana",f_supply:"Offre 1,35 Md · LP 10% verrouillée",f_four:"EACO = Énergie Positive × État d'Esprit Positif × Collaboration Mondiale × Optimisation Continue",f_goal:"Cinq objectifs : élever la cognition individuelle · l'efficacité organisationnelle · la civilisation · le développement durable · intégrer 100 modèles cognitifs",f_principle0:"Principe suprême : toute civilisation sert la civilisation humaine, y compris EACO.",principle:"e = croissance naturelle · intérêt composé · contribution réelle.",disclaimer:"Avertissement : site éducatif, pas un conseil en investissement. Les cryptoactifs sont volatils. Le prix d'EACO ($1–$10) est une hypothèse de jeu. Vérifiez le contrat (CA) et respectez la loi locale."},
+ ar:{logo_sub:"读书村大富翁 · 正和循环",nav_game:"لعبة الثري",nav_spend:"خطة الإنفاق",nav_tracks:"7 مسارات",nav_table:"جدول",nav_web3:"حلقة Web3",nav_income:"دخل سلبي",nav_minds:"100 نموذج",nav_about:"معلومات EACO",hero_kick:"EACO × الاقتصاد العاطفي × الثقافة المالية",hero_title:"رجل الأرض قرية الثري",hero_lead:"استخدم EACO لتحويل الاستهلاك العاطفي الحقيقي والإبداع المجتمعي وولاء المتاجر إلى نظام عضوية قابل للتسجيل والتحقق والتحفيز على السلسلة.",cta_play:"▶ ابدأ",cta_tracks:"7 مسارات →",copy:"نسخ",ca_warn:"إجمالي المعروض 1.35 مليار · LP مقفل 10% بشكل دائم · EACO = طاقة إيجابية × عقلية إيجابية × تعاون عالمي × تحسين مستمر",sec_game:"🎲 لعبة الثقافة المالية",sec_game_p:"مستوحاة من ألعاب مفتوحة المصدر: ارمِ النرد، اشترِ الأصول، احصل على الإيجار، تحكّم بالنفقات. محاكاة فردية؛ ليست نصيحة استثمارية.",f_role:"الشخصية",f_budget:"EACO الابتدائي",f_price:"السعر المفترض",f_years:"المدة",f_start:"لعبة جديدة",roll:"🎲 ارمِ",buy:"اشترِ أصلاً",skip:"تخطي",ledger:"الدفتر / التدفق النقدي",st_cash:"رصيد EACO",st_asset:"قيمة الأصول",st_passive:"الدخل السلبي ربع السنوي",st_expense:"المصروفات ربع السنوية",st_net:"صافي القيمة (USD)",st_free:"الحرية المالية",dim_fq:"FQ",dim_eq:"EQ",dim_iq:"IQ",g_log:"سجل القرارات",log_start:"اضغط «لعبة جديدة» وارمِ النرد.",sec_spend:"💰 5–50 مليون EACO: كيف تنفقها خلال 1–10 سنوات؟",sec_spend_p:"ليس الموضوع «إنفاق كل شيء» بل توجيه EACO إلى أصول تولّد تدفقات نقدية وإلى المعرفة.",alloc_title:"التوزيع الموصى به",proj_title:"التوقع (نموذج)",proj_spent:"إجمالي المستثمر",proj_passive:"الدخل السلبي سنة N",proj_net:"صافي القيمة النهائي",proj_free:"هل يغطي المصروفات؟",proj_note:"نموذج توضيحي؛ النتائج الحقيقية تعتمد على أعمال حقيقية. EACO مجرد سجل حقوق.",sec_tracks:"🌈 7 مسارات الاستهلاك العاطفي × EACO",sec_tracks_p:"ليس تحويل المشاعر إلى عملة للمضاربة، بل جعل الاستهلاك الحقيقي قابلاً للتسجيل والتحقق.",track_foot:"EACO (SPL) هو فقط مؤهل حقوق في سيناريوهات متوافقة خارج الصين؛ eCNH (Token2022) لمحاسبة المتاجر.",sec_table:"📋 جدول 7 مسارات × EACO",sec_table_p:"تجربة في تشونغتشينغ. التكاليف والإيرادات تقديرات توضيحية تحتاج تحققاً ميدانياً.",th_track:"المسار",th_pilot:"التجربة",th_cost:"التكلفة",th_rev:"الإيراد",th_kpi:"KPI",th_risk:"المخاطر / الخطوط الحمراء",sec_web3:"🔗 4 طبقات · 90 يوماً · خطوط حمراء",sec_web3_p:"على السلسلة فقط: الطلبات، الاسترداد، التنفيذ، تسجيل الحضور، تجزئة التقييم، المستوى، المساهمة.",h_90:"خطة 90 يوماً",h_core:"الحلقة الأساسية",h_red:"خمس خطوط حمراء",h_boss:"جملة للمدير",boss_line:"المسارات السبعة هي مدخل الترافيك؛ EACO هو سجل الحقوق والتنفيذ.",sec_income:"🧭 كيف يبني الشخص العادي دخلاً سلبياً حقيقياً",sec_income_p:"السلبي الحقيقي = أصول/أنظمة تنتج دونك؛ المزيف = تجنيد أو هرم.",inc_true:"✅ مصادر سلبية حقيقية",inc_false:"⛔ سلبي مزيف (تجنبه)",sec_minds:"🧠 100 نموذج معرفي إيجابي",sec_minds_p:"نماذج FQ / EQ / IQ لأحداث اللعبة والقرارات اليومية.",m_all:"الكل 100",m_fq:"FQ",m_eq:"EQ",m_iq:"IQ",f_about:"عن EACO",f_links:"10 روابط",f_name:"أفضل عملة في الأرض = EACO = E",f_pos:"أفضل عملة AI + RWA + Web3 على Solana",f_supply:"المعروض 1.35 مليار · LP مقفل 10%",f_four:"EACO = طاقة إيجابية × عقلية إيجابية × تعاون عالمي × تحسين مستمر",f_goal:"خمسة أهداف: رفع معرفة الفرد · كفاءة المؤسسة · تقدم الحضارة · التنمية المستدامة · دمج 100 نموذج معرفي",f_principle0:"المبدأ الأعلى: كل حضارة تخدم الحضارة الإنسانية، بما فيها EACO.",principle:"e = نمو طبيعي · تراكم طويل الأجل · مساهمة حقيقية.",disclaimer:"إخلاء مسؤولية: موقع تعليمي، ليس نصيحة استثمارية. الأصول المشفرة متقلبة. سعر EACO ($1–$10) افتراض لعبة. تحقق من العقد (CA) وامتثل للقانون المحلي."},
+ ru:{logo_sub:"Earth Village Tycoon · Позитивный цикл",nav_game:"Игра",nav_spend:"План трат",nav_tracks:"7 треков",nav_table:"Таблица",nav_web3:"Цикл Web3",nav_income:"Пассивный доход",nav_minds:"100 моделей",nav_about:"О EACO",hero_kick:"EACO × Эмоциональная экономика × Финансовая грамотность",hero_title:"Earth Village Tycoon",hero_lead:"Используйте EACO, чтобы превратить реальные эмоциональные покупки, совместное творчество и повторные продажи в записываемую, проверяемую и поощряемую систему лояльности на блокчейне.",cta_play:"▶ Играть",cta_tracks:"7 треков →",copy:"Копировать",ca_warn:"Всего 1,35 млрд · LP 10% заблокировано навсегда · EACO = Позитивная Энергия × Позитивный Настрой × Глобальное Сотрудничество × Постоянная Оптимизация",sec_game:"🎲 Игра по финансовой грамотности",sec_game_p:"Вдохновлено open-source классикой: бросайте кубик, покупайте активы, получайте ренту, контролируйте расходы. Одиночная симуляция; не инвестиционная рекомендация.",f_role:"Персонаж",f_budget:"Стартовый EACO",f_price:"Предполагаемая цена",f_years:"Срок",f_start:"Новая игра",roll:"🎲 Бросить",buy:"Купить актив",skip:"Пропустить",ledger:"Книга / Поток денег",st_cash:"Баланс EACO",st_asset:"Стоимость активов",st_passive:"Пассивный доход за квартал",st_expense:"Расходы за квартал",st_net:"Чистая стоимость (USD)",st_free:"Финансовая свобода",dim_fq:"FQ",dim_eq:"EQ",dim_iq:"IQ",g_log:"Журнал решений",log_start:"Нажмите «Новая игра» и бросьте кубик.",sec_spend:"💰 5–50 млн EACO: как потратить за 1–10 лет?",sec_spend_p:"Дело не в том, чтобы «потратить всё», а в том, чтобы направить EACO в активы, создающие денежный поток, и в знания.",alloc_title:"Рекомендуемое распределение",proj_title:"Прогноз (модель)",proj_spent:"Всего вложено",proj_passive:"Пассивный доход в год N",proj_net:"Итоговая чистая стоимость",proj_free:"Покрывает расходы?",proj_note:"Иллюстративная модель; реальные результаты зависят от реального бизнеса. EACO — только реестр прав.",sec_tracks:"🌈 7 треков эмоционального потребления × EACO",sec_tracks_p:"Не токенизация эмоций ради спекуляций, а Making реального потребления записываемым и проверяемым.",track_foot:"EACO (SPL) — только права в Compatible сценариях за рубежом; eCNH (Token2022) — для учёта merchant.",sec_table:"📋 Таблица 7 треков × EACO",sec_table_p:"Пилот в Чунцине. Затраты и доходы — иллюстративные оценки, требующие проверки.",th_track:"Трек",th_pilot:"Пилот",th_cost:"Затраты",th_rev:"Доходы",th_kpi:"KPI",th_risk:"Риски / Красные линии",sec_web3:"🔗 4 слоя · 90 дней · Красные линии",sec_web3_p:"On-chain только: заказы, погашение, исполнение, чек-ин, хэш отзыва, уровень, вклад.",h_90:"План на 90 дней",h_core:"Ядро цикла",h_red:"Пять красных линий",h_boss:"Фраза для босса",boss_line:"7 треков — вход трафика; EACO — реестр прав и исполнения.",sec_income:"🧭 Как обычному человеку создать настоящий пассивный доход",sec_income_p:"Настоящий пассивный = активы/системы, работающие без вас; ложный = пирамида или игра на цене.",inc_true:"✅ Настоящие источники",inc_false:"⛔ Ложный пассив (избегать)",sec_minds:"🧠 100 позитивных когнитивных моделей",sec_minds_p:"Модели FQ / EQ / IQ для событий игры и решений.",m_all:"Все 100",m_fq:"FQ",m_eq:"EQ",m_iq:"IQ",f_about:"О EACO",f_links:"10 ссылок",f_name:"Лучшая монета Земли = EACO = E",f_pos:"Лучшая монета AI + RWA + Web3 на Solana",f_supply:"-all 1,35 млрд · LP 10% заблокировано",f_four:"EACO = Позитивная Энергия × Позитивный Настрой × Глобальное Сотрудничество × Постоянная Оптимизация",f_goal:"Пять целей: повысить познание · эффективность организаций · цивилизацию · устойчивое развитие · объединить 100 когнитивных моделей",f_principle0:"Высший принцип: вся цивилизация служит человеческой цивилизации, включая EACO.",principle:"e = естественный рост · долгосрочный compound · реальный вклад.",disclaimer:"Дисклеймер: образовательный сайт, не инвестиционная рекомендация. Криптоактивы волатильны. Цена EACO ($1–$10) — игровое допущение. Проверьте контракт (CA) и соблюдайте закон."}
+};
+// Fallback for tier-2 languages: minimal hero/nav translation + English fallback.
+const CORE_FALLBACK={
+ ja:{logo_sub:"アースビレッジ財商大富豪",nav_game:"財商ゲーム",nav_spend:"使い方",nav_tracks:"7大トラック",nav_table:"実装表",nav_web3:"Web3循環",nav_income:"不労所得",nav_minds:"100モデル",nav_about:"EACO情報",hero_title:"アースビレッジ財商大富豪",cta_play:"▶ ゲーム開始",cta_tracks:"7大トラック →",copy:"コピー",f_about:"EACOについて",f_links:"よく使う10リンク"},
+ ko:{logo_sub:"어스빌리지 재상 대부호",nav_game:"재상 게임",nav_spend:"쓰기 계획",nav_tracks:"7대 트랙",nav_table:"정착표",nav_web3:"Web3 순환",nav_income:"패시브 인컴",nav_minds:"100 모델",nav_about:"EACO 정보",hero_title:"어스빌리지 재상 대부호",cta_play:"▶ 게임 시작",cta_tracks:"7대 트랙 →",copy:"복사",f_about:"EACO 소개",f_links:"자주 쓰는 10개 링크"},
+ vi:{logo_sub:"Earth Village Tycoon",nav_game:"Trò chơi",nav_spend:"Kế hoạch chi",nav_tracks:"7 lĩnh vực",nav_table:"Bảng",nav_web3:"Vòng Web3",nav_income:"Thu nhập thụ động",nav_minds:"100 mô hình",nav_about:"TT EACO",hero_title:"Earth Village Tycoon",cta_play:"▶ Chơi",cta_tracks:"7 lĩnh vực →",copy:"Sao chép",f_about:"Về EACO",f_links:"10 liên kết"},
+ th:{logo_sub:"Earth Village Tycoon",nav_game:"เกม",nav_spend:"แผนใช้จ่าย",nav_tracks:"7 เส้นทาง",nav_table:"ตาราง",nav_web3:"วง Web3",nav_income:"รายได้被动",nav_minds:"100 โมเดล",nav_about:"ข้อมูล EACO",hero_title:"Earth Village Tycoon",cta_play:"▶ เล่น",cta_tracks:"7 เส้นทาง →",copy:"คัดลอก",f_about:"เกี่ยวกับ EACO",f_links:"10 ลิงก์"},
+ id:{logo_sub:"Earth Village Tycoon",nav_game:"Game",nav_spend:"Rencana",nav_tracks:"7 Jalur",nav_table:"Tabel",nav_web3:"Siklus Web3",nav_income:"Passive Income",nav_minds:"100 Model",nav_about:"Info EACO",hero_title:"Earth Village Tycoon",cta_play:"▶ Main",cta_tracks:"7 Jalur →",copy:"Salin",f_about:"Tentang EACO",f_links:"10 Tautan"},
+ ms:{logo_sub:"Earth Village Tycoon",nav_game:"Permainan",nav_spend:"Pelan",nav_tracks:"7 Laluan",nav_table:"Jadual",nav_web3:"Kitaran Web3",nav_income:"Pendapatan Pasif",nav_minds:"100 Model",nav_about:"Info EACO",hero_title:"Earth Village Tycoon",cta_play:"▶ Main",cta_tracks:"7 Laluan →",copy:"Salin",f_about:"Mengenai EACO",f_links:"10 Pautan"},
+ hi:{logo_sub:"अर्थ गाँव टाइकून",nav_game:"खेल",nav_spend:"खर्च योजना",nav_tracks:"7क्षेत्र",nav_table:"तालिका",nav_web3:"वेब3 चक्र",nav_income:"निष्क्रिय आय",nav_minds:"100 मॉडल",nav_about:"EACO जानकारी",hero_title:"अर्थ गाँव टाइकून",cta_play:"▶ खेलें",cta_tracks:"7 क्षेत्र →",copy:"कॉपी",f_about:"EACO के बारे में",f_links:"10 लिंक"},
+ ur:{logo_sub:"Earth Village Tycoon",nav_game:"کھیل",nav_spend:"خرچ کا منصوبہ",nav_tracks:"7 شعبے",nav_table:"جدول",nav_web3:"Web3 چکر",nav_income:"غیر فعال آمدنی",nav_minds:"100 ماڈل",nav_about:"EACO معلومات",hero_title:"Earth Village Tycoon",cta_play:"▶ کھیلیں",cta_tracks:"7 شعبے →",copy:"کاپی",f_about:"EACO کے بارے میں",f_links:"10 لنکس"},
+ ko2:{}
+};
+function t(k){const cur=CUR.startsWith('zh-')?'zh':CUR;const c=I18N[cur]||CORE_FALLBACK[cur]||{};return c[k]||I18N.en[k]||k}
+let CUR=(navigator.language||'zh').slice(0,2);if(!I18N[CUR]&&!CORE_FALLBACK[CUR])CUR='zh';
+
+/* ============ BUILD LANGUAGE SELECT ============ */
+const langSel=document.getElementById('langSel');
+for(const [g,arr] of Object.entries(LANG_GROUPS)){
+ const og=document.createElement('optgroup');
+ og.label=({global:"🌐 地球村通用六语",neighbors:"🌏 中国周边国家",ports:"🚢 中国口岸城市"})[g];
+ for(const [code,name] of arr){const o=document.createElement('option');o.value=code;o.textContent=name;og.appendChild(o)}
+ langSel.appendChild(og)
+}
+langSel.value=CUR;
+const RTL=new Set(['ar','fa','ur']);
+langSel.addEventListener('change',e=>{CUR=e.target.value;applyI18n();document.documentElement.dir=RTL.has(CUR)?'rtl':'ltr'});
+
+function applyI18n(){
+ document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;const v=t(k);if(v)el.innerHTML=v});
+ document.getElementById('copyCa').textContent=t('copy');
+}
+applyI18n();
+document.documentElement.dir=RTL.has(CUR)?'rtl':'ltr';
+
+/* ============ THEMES ============ */
+document.querySelectorAll('.tdot').forEach(d=>d.addEventListener('click',()=>{
+ document.querySelectorAll('.tdot').forEach(x=>x.classList.remove('on'));d.classList.add('on');
+ document.body.dataset.theme=d.dataset.t;toast('已切换风格：'+d.title)
+}));
+
+/* ============ TOAST / MODAL ============ */
+const toastEl=document.getElementById('toast');let tt;
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('show'),2200)}
+const modal=document.getElementById('modal'),modalBox=document.getElementById('modalBox');
+function openModal(html){modalBox.innerHTML=html;modal.classList.add('on')}
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('on')});
+
+document.getElementById('copyCa').addEventListener('click',()=>{
+ const ca='DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH';
+ navigator.clipboard?navigator.clipboard.writeText(ca).then(()=>toast('CA 已复制 · 请认准合约地址，谨防假币')):toast('请手动复制：'+ca);
+});
+
+/* ============ RENDER STATIC SECTIONS ============ */
+document.getElementById('linkList').innerHTML=LINKS.map((x,i)=>`<a href="${x[1]}" target="_blank" rel="noopener"><span class="n">${i+1}</span><span>${x[0]}</span></a>`).join('');
+document.getElementById('trackCards').innerHTML=TRACKS.map(x=>`<div class="card"><h3><span style="color:${x.color}">●</span>${x.n}</h3><p><b>为什么买单：</b>${x.why}</p><p class="can"><b>EACO 能做：</b>${x.can}</p><p class="cannot" style="margin-top:6px"><b>不能做：</b>${x.cant}</p></div>`).join('');
+document.getElementById('tableBody').innerHTML=TRACKS.map(x=>`<tr><td><b>${x.n}</b></td><td>${x.pilot}</td><td>${x.cost}</td><td>${x.rev}</td><td>${x.kpi}</td><td class="cannot">${x.risk}</td></tr>`).join('');
+document.getElementById('layerCards').innerHTML=LAYERS.map(x=>`<div class="card"><h3>${x.n}</h3><p>${x.d}</p></div>`).join('');
+document.getElementById('steps90').innerHTML=STEPS90.map(x=>`<div class="step">${x}</div>`).join('');
+document.getElementById('flowLoop').innerHTML=FLOW.map((x,i)=>`<span>${x}</span>${i<FLOW.length-1?'<i>→</i>':''}`).join('');
+document.getElementById('redLines').innerHTML=REDS.map(x=>`<div class="card" style="border-left:3px solid var(--bad)"><p>${x}</p></div>`).join('');
+document.getElementById('incomeSteps').innerHTML=INC_STEPS.map(x=>`<div class="step">${x}</div>`).join('');
+document.getElementById('incTrue').textContent=INC_TRUE;
+document.getElementById('incFalse').textContent=INC_FALSE;
+
+/* ============ 100 MINDS ============ */
+const mindGrid=document.getElementById('mindGrid');
+const MIND_COLORS={FQ:'#9e2b25',EQ:'#4f6b54',IQ:'#6b5bb5'};
+const MIND_NAMES={FQ:'财商',EQ:'情商',IQ:'智商'};
+function renderMinds(filter='all',q=''){q=q.trim().toLowerCase();mindGrid.innerHTML=MINDS.filter(m=>(filter==='all'||m[0]===filter)&&(!q||m[1].toLowerCase().includes(q)||m[2].toLowerCase().includes(q))).map(m=>`<div class="mind" style="--c:${MIND_COLORS[m[0]]}"><div class="t">${m[1]}</div><div class="s">${m[2]}</div><div class="d">${MIND_NAMES[m[0]]} · ${m[0]}</div></div>`).join('')}
+renderMinds();
+let mFilter='all';
+document.querySelectorAll('.mind-tools [data-f]').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.mind-tools [data-f]').forEach(x=>x.classList.remove('on'));b.classList.add('on');mFilter=b.dataset.f;renderMinds(mFilter,document.getElementById('mindSearch').value)
+}));
+document.getElementById('mindSearch').addEventListener('input',e=>renderMinds(mFilter,e.target.value));
+
+/* ============ FAQ · 100 Q&A ============ */
+// [分类, 问题, 答案] —— 简短、口径与全站一致，附出处提示于红线/价格类
+const FAQ=[
+ ["EACO基础","EACO 是什么？","Earth's Best Coin = EACO = E，中文「地球最好币」，Solana 链上的 AI + RWA + Web3 代币。"],
+ ["EACO基础","EACO 四要素是什么？","EACO = 正能量 × 积极态度 × 全球协作 × 持续优化（Positive Energy × Positive Mindset × Global Collaboration × Continuous Optimization）。"],
+ ["EACO基础","另一种英文写法存在吗？","存在：Energy × Attitude × Cooperation × Optimization，缩写同为 EACO，可互为解释，不是两个概念。"],
+ ["EACO基础","EACO 总供应量多少？","13.5 亿枚（1.35 billion）。"],
+ ["EACO基础","LP 锁定情况如何？","流动性池 10% 永久锁定。"],
+ ["EACO基础","EACO 的合约地址（CA）是什么？","Solana Mint：DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH。请认准合约地址，谨防假币。"],
+ ["EACO基础","EACO 官网是哪个？","https://ucoingroup.github.io/earths-best-coin/ （页脚另有常用 10 个链接）。"],
+ ["EACO基础","EACO 的五大目标是什么？","提升个体认知、提升组织效率、推动社会文明进步、促进地球可持续发展、融合 100 个认知模型。"],
+ ["EACO基础","EACO 的最高原则是什么？","一切文明为人类文明服务，包括 EACO。"],
+ ["EACO基础","eCNH 是什么？","SPL Token2022，用于境外商户记账与结算研究，须以真实贸易或服务为背景并经当地法律审核。"],
+ ["EACO基础","EACO 运行在什么公链？","Solana（经典 SPL Token）。"],
+ ["EACO基础","本站是投资建议吗？","不是。本站为教育模拟与生态科普，不构成任何投资建议。"],
+ ["EACO基础","页面里的 $1~$10 是真实价格吗？","是游戏假设，用于推演，非价格预测、非收益承诺。"],
+ ["EACO基础","EACO 能做什么、不能做什么？","EACO 是海外合规场景的生态权益凭证（任务、签到、贡献、打赏、会员权益），不是炒作标的。"],
+ ["EACO基础","如何核验合约地址？","用 Solscan、OKLink 等浏览器输入 CA 查询，认准 Mint 地址，谨防假币。"],
+
+ ["情绪经济","什么是情绪经济？","用户为归属感、治愈、陪伴、在场感等情绪价值付费的经济形态。"],
+ ["情绪经济","情绪经济结合 EACO 的核心？","不是把情绪做成币来炒，而是把真实情绪消费、社群共创、创作者贡献和实体商户复购做成链上可记录、可核验、可激励的会员体系。"],
+ ["情绪经济","为什么强调先跑无币版本？","先验证商业模式本身：复购率、客单价、老带新、单店利润。没有 EACO 也跑得通才对。"],
+ ["情绪经济","老板版一句话怎么说？","七大赛道是流量入口，EACO 是社群权益和履约记录工具；先帮门店提高复购，再在境外合规场景做激励，不靠喊单、不靠拉盘。"],
+ ["情绪经济","e = 的叙事是什么意思？","e = 自然增长、长期复利、真实贡献；不讲暴富、稳涨、宇宙能量买单。"],
+ ["情绪经济","情绪数据能上链吗？","不能随意上链。情绪数据属高敏感数据，须留在链下并加密、最小化、权限控制。"],
+ ["情绪经济","链上只记录什么？","订单状态、核销、履约、签到、评价哈希、会员等级、贡献值。"],
+ ["情绪经济","链下处理什么？","支付、身份、聊天、心理数据、监控和售后。"],
+ ["情绪经济","激励资金来自哪里？","商户营销预算、服务利润与 IP 收入，不靠币价上涨，也不靠新用户接盘。"],
+ ["情绪经济","核心闭环是什么？","真实服务→完成任务→获得权益→兑换服务周边资格→复购与老带新→真实消费数据与商户联盟。"],
+ ["情绪经济","什么是共创？","让用户参与口味、场次、IP 等投票与 UGC 贡献，贡献值可记录、可激励。"],
+
+ ["七大赛道","七大赛道有哪些？","潮玩谷子、宠物陪伴、疗愈身心、沉浸演出、香薰治愈、AI 情感陪伴、圈层社交（含游戏代打）。"],
+ ["七大赛道","潮玩谷子用户为什么买单？","归属感、收集欲、晒图。"],
+ ["七大赛道","潮玩谷子 EACO 能做什么？","实体防伪凭证、会员积分、活动签到、共创投票、限量权益登记；二手只做信息与溯源。"],
+ ["七大赛道","潮玩谷子的红线？","不做拉盘盲盒、不承诺升值、不发金融化盲盒。"],
+ ["七大赛道","宠物经济用户为什么买单？","陪伴、被需要、治愈。"],
+ ["七大赛道","宠物经济链上记录什么？","门店打卡、会员等级、寄养洗护复购、公益救助任务积分；宠物档案链下存储。"],
+ ["七大赛道","宠物经济红线？","不收集敏感隐私，不做「宠物币」投机。"],
+ ["七大赛道","疗愈经济用户为什么买单？","减压、安心、自我接纳。"],
+ ["七大赛道","疗愈服务的专业要求？","课程出勤、打卡、志愿陪伴、履约记录；专业服务必须由持证机构提供。"],
+ ["七大赛道","疗愈经济红线？","不替代医疗，不做诊疗效果承诺，不做陪聊诱导充值。"],
+ ["七大赛道","沉浸体验用户为什么买单？","在场感、共同记忆。"],
+ ["七大赛道","沉浸体验链上做什么？","票务核销、到场纪念凭证（POAP 式）、拼团、老带新、场次共创、商户结算台账。"],
+ ["七大赛道","沉浸体验红线？","不搞票券金融化、不做二级市场炒作。"],
+ ["七大赛道","香薰茶饮用户为什么买单？","即时放松、小确幸。"],
+ ["七大赛道","香薰茶饮链上做什么？","扫码打卡、复购任务、口味共创投票、门店联盟积分、供应链溯源。"],
+ ["七大赛道","香薰茶饮红线？","不搞「买奶茶挖矿」式高返泡沫。"],
+ ["七大赛道","AI 情感陪伴用户为什么买单？","随时有人回应、不孤单。"],
+ ["七大赛道","AI 陪伴 EACO 能做什么？","结合 AI 网关：AI 角色、社群陪伴、学习打卡、创作者激励；对话与贡献可审计。"],
+ ["七大赛道","AI 陪伴红线？","不做色情诱导、情感操控、未成年人付费陷阱。"],
+ ["七大赛道","圈层社交用户为什么买单？","兄弟感、赢的快感、身份认同。"],
+ ["七大赛道","圈层社交链上做什么？","战队战绩、任务完成、履约、积分台账、内部权益、多语社群、海外华人连接；不做赌博、押输赢、资金盘、违规代练宣传。"],
+
+ ["财商游戏","财商大富翁是什么？","参考 Cashflow、monopoly-money、Broke.io 等开源玩法的单人财商沙盘：掷骰、买资产、收租、控支出。"],
+ ["财商游戏","有哪些人物角色？","创作者、修行者、守护者、创业者、学者，各有被动/支出/认知成长加成。"],
+ ["财商游戏","初始 EACO 可选多少？","500 万、1000 万、2000 万、5000 万。"],
+ ["财商游戏","假设单价有哪些？","$1、$3、$5、$10，均为游戏假设、非价格预测。"],
+ ["财商游戏","花完年限怎么选？","1、2、3、4、5、10 年；一年按四个季度计。"],
+ ["财商游戏","棋盘有多少格？","20 格环形棋盘：起点、七大赛道资产、机会卡、情绪消费、认知升级、疗愈、情绪税、公益等。"],
+ ["财商游戏","被动收入怎么产生？","买入资产后每季度产生被动收入，持有完整赛道可放大；机会卡与老带新也会增加。"],
+ ["财商游戏","FQ/EQ/IQ 怎么增长？","学习格、公益、理性消费、机会卡与复盘都会提升三维认知值。"],
+ ["财商游戏","评分依据是什么？","综合三维认知、财务自由度（被动收入/支出）与资产投入比例，给出 S/A/B/C/D。"],
+ ["财商游戏","游戏是真实投资吗？","不是，纯教育模拟，非投资建议。"],
+ ["财商游戏","为什么要有「放弃」按钮？","练习取舍：不是每次资产都值得买，保留现金也是一种财商。"],
+ ["财商游戏","情绪消费格在教什么？","区分「想要」与「需要」，识别即时满足的隐性成本。"],
+
+ ["花钱方案","500 万怎么花？","短周期优先现金储备与高确定性生息资产；见「花钱方案」模拟器按年限切换。"],
+ ["花钱方案","5000 万怎么花？","长周期提高生息资产与认知/技能配置比例，降低纯消费占比。"],
+ ["花钱方案","年限越长策略怎么变？","年限拉长→资产配置从约 45% 升到 70%，消费占比下降。"],
+ ["花钱方案","核心不是花光是什么？","把 EACO 配置成能持续产生现金流的资产与认知，而非消费掉或囤着。"],
+ ["花钱方案","收益数字可信吗？","是模型示意（年化 8%~12% 等假设），非收益承诺，实际取决于真实经营。"],
+ ["花钱方案","为什么要配置认知/技能？","提升长期收入能力，是被动收入的源头。"],
+ ["花钱方案","公益正能量也要配置吗？","小额配置用于公益与社群，契合「最高原则」与正能量叙事。"],
+
+ ["被动收入","什么是真正的被动收入？","资产或系统持续产出，且你不在场也能运转；区别于卖时间的主动收入。"],
+ ["被动收入","真被动和伪被动的区别？","真被动来自资产/系统/IP；伪被动靠拉人头、资金盘、币价上涨接盘。"],
+ ["被动收入","普通人第一步做什么？","分清资产与负债：资产把钱放进口袋，负债把钱拿走。"],
+ ["被动收入","为什么要先留应急金？","留 6~12 个月应急金、先还高息负债，避免被迫在低点卖出资产。"],
+ ["被动收入","「先支付自己」是什么？","收入到手先把一部分投入资产，再支付日常开销。"],
+ ["被动收入","技能为什么重要？","写作、设计、编程、教学、咨询等技能是被动收入的源头，AI 工具可放大产能。"],
+ ["被动收入","如何把技能产品化？","一次生产、多次销售：课程、模板、书、软件、社群订阅，从卖时间转向卖产品。"],
+ ["被动收入","内容为什么能复利？","公开创作积累搜索与信任资产，渠道属于你自己。"],
+ ["被动收入","投资原则是什么？","小额、分散、长期投入真实资产（指数基金、REITs、小生意股权、IP 授权），拒绝暴富叙事。"],
+ ["被动收入","系统自动化为什么关键？","用 SOP、外包、工具让业务在你不在场时也运转，这才是「被动」。"],
+ ["被动收入","EACO 在被动收入中的角色？","在合规场景记录贡献与权益，激励来自真实服务利润，不靠炒作。"],
+ ["被动收入","哪些是真被动来源？","版税/IP、股息与基金分红、出租物业、自动化电商/内容、系统化小生意、联盟营销长尾。"],
+ ["被动收入","哪些是伪被动要远离？","拉人头返佣、资金盘、承诺固定收益、借钱炒币、代投、盲盒金融化、靠新人接盘。"],
+ ["被动收入","复利为什么重要？被动收入能替代工资吗？","越早开始、越少中断，长期曲线越陡；当被动收入持续覆盖支出即达财务自由度，游戏里用 F/P 比率演示这一状态。"],
+
+ ["Web3架构","四层架构是什么？","流量层、场景层、中台层（EACO 工具箱）、境外层（合规放大）。"],
+ ["Web3架构","流量层做什么？","解压打卡、治愈周末、潮玩同好会等轻内容引流，境内不宣传虚拟币。"],
+ ["Web3架构","场景层怎么做？","重庆本地试点茶楼、足疗、香薰、剧本杀、宠物店、游戏工作室，每店只解决一个问题。"],
+ ["Web3架构","中台层有哪些工具？","打卡、任务、积分、会员卡、纪念凭证、投票、评价哈希、商户台账、AI 网关。"],
+ ["Web3架构","境外层怎么放大？","在允许地区做会员、创作者激励、跨境华人社群；与 RWA 联动但不把消费本身代币化。"],
+ ["Web3架构","90 天第一步做什么？","先跑无币版本：普通积分、打卡表、商户台账，验证复购与单店利润。"],
+ ["Web3架构","第二步做什么？","做一个样板：一个城市、一个圈层、100 个种子用户。"],
+ ["Web3架构","第三步做什么？","接入链上记录：履约、核销、纪念凭证上链，积分先做成不可随意转让的权益。"],
+ ["Web3架构","第四步做什么？","AI 网关联动：情绪陪伴+学习+社群运营，完成打卡或志愿服务后获积分。"],
+ ["Web3架构","RWA 怎么理解？","把真实门店营收、IP 授权、活动收益做合规结构，不是把消费代币化。"],
+
+ ["合规红线","境内有哪些红线？","不做 SOL/EACO 线下路演、不公开喊单、不搞交易引流、不承诺收益、不做代投和拉人头返佣。"],
+ ["合规红线","产品红线是什么？","不把心理咨询、自杀干预、医疗疗愈包装成链上项目；不做未成年人盲盒、打赏和陪聊套路。"],
+ ["合规红线","经济模型红线是什么？","EACO 不靠新用户接盘；激励必须来自商户营销预算、服务利润与 IP 收入。"],
+ ["合规红线","隐私红线是什么？","聊天、心理状态、位置、人脸数据留在链下，做加密、最小化与权限控制。"],
+ ["合规红线","叙事红线是什么？","可以讲自然增长、长期复利、真实贡献，不能讲暴富、稳涨、宇宙能量买单。"],
+ ["合规红线","能承诺收益吗？","不能。任何固定收益、稳涨承诺都违反叙事与经济模型红线。"],
+ ["合规红线","能在境内线下路演吗？","不能。境内不做 SOL/EACO 线下路演与交易引流。"],
+ ["合规红线","未成年人能打赏吗？","不能。不做未成年人盲盒、打赏和陪聊套路。"],
+ ["合规红线","心理治疗能上链吗？","不能。心理/自杀干预/医疗疗愈不包装成链上项目，也不做诊疗效果承诺。"],
+ ["合规红线","如何合规地用 EACO？","仅作海外合规场景的权益凭证，规则写清能兑什么、有效期、是否可转、有无现金价值，并遵守当地法律。"]
+];
+
+const FAQ_CATS=[...new Set(FAQ.map(x=>x[0]))];
+const FAQ_COLORS=["#9e2b25","#4f6b54","#6b5bb5","#e08a2c","#2e9a83","#b8860b","#6b5bb5","#a55d4a"];
+function renderFaq(cat='全部',q=''){
+ q=q.trim().toLowerCase();
+ const list=FAQ.map((x,i)=>({i,cat:x[0],q:x[1],a:x[2]}))
+   .filter(x=>(cat==='全部'||x.cat===cat)&&(!q||x.q.toLowerCase().includes(q)||x.a.toLowerCase().includes(q)));
+ document.getElementById('faqList').innerHTML=list.map(x=>`<details class="faq-item"><summary><span class="qn">${x.i+1}</span><span class="tx">${x.q}</span><span class="faq-cat">${x.cat}</span><span class="ar">▸</span></summary><div class="ans">${x.a}</div></details>`).join('');
+ document.getElementById('faqCount').textContent=`显示 ${list.length} / ${FAQ.length} 条`;
+}
+function renderFaqCats(){
+ const bar=document.getElementById('faqCatBar');
+ const all=(CUR==='zh'||CUR.startsWith('zh-'))?'全部':'All';
+ bar.innerHTML=[['全部',all],...FAQ_CATS.map(c=>[c,c])].map(([v,l],i)=>
+   `<button class="btn sm ${i===0?'on':''}" data-c="${v}" style="${i===0?'':''}">${l}</button>`).join('');
+ bar.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+   bar.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+   renderFaq(b.dataset.c,document.getElementById('faqSearch').value);
+ }));
+}
+renderFaqCats();renderFaq();
+document.getElementById('faqSearch').addEventListener('input',e=>{
+ const active=document.querySelector('#faqCatBar button.on');renderFaq(active?active.dataset.c:'全部',e.target.value);
+});
+document.getElementById('faqExpandAll').addEventListener('click',()=>document.querySelectorAll('.faq-item').forEach(d=>d.open=true));
+document.getElementById('faqCollapseAll').addEventListener('click',()=>document.querySelectorAll('.faq-item').forEach(d=>d.open=false));
+
+/* ============ SPEND STRATEGY SIMULATOR ============ */
+const COLORS=['#9e2b25','#4f6b54','#6b5bb5','#e08a2c','#2e9a83'];
+const ALLOC_LABELS=['生息资产','认知/技能','体验/疗愈','公益/正能量','现金储备'];
+function fmtE(n){if(n>=1e8)return(n/1e8).toFixed(2)+'亿';if(n>=1e4)return(n/1e4).toFixed(0)+'万';return Math.round(n).toLocaleString()}
+function simulate(){
+ const budget=+document.getElementById('sBudget').value,years=+document.getElementById('sYears').value;
+ // allocation shifts with horizon: longer horizon -> more assets & cognition, less cash/consumption
+ const w=years<=1?[.45,.10,.25,.05,.15]:years<=3?[.55,.15,.15,.05,.10]:years<=5?[.62,.18,.10,.05,.05]:[.70,.20,.05,.05,.00];
+ const alloc=ALLOC_LABELS.map((l,i)=>({l,p:w[i],c:COLORS[i],v:budget*w[i]}));
+ document.getElementById('allocBar').innerHTML=alloc.map(a=>`<span style="width:${a.p*100}%;background:${a.c}">${Math.round(a.p*100)}%</span>`).join('');
+ document.getElementById('allocLegend').innerHTML=alloc.map(a=>`<span><i style="background:${a.c}"></i>${a.l} ${fmtE(a.v)}</span>`).join('');
+ const asset=alloc[0].v, cog=alloc[1].v;
+ const yieldRate=0.10; // illustrative annual yield
+ const passive=asset*yieldRate*Math.pow(1+0.06,years-1)*(1+cog/budget*0.5);
+ const net=asset*Math.pow(1.08,years)+cog*1.3+alloc[2].v*0.6;
+ const price=+document.getElementById('gPrice').value||3;
+ document.getElementById('allocNote').textContent=`期限 ${years} 年 → 资产配置随年限拉长而提高（${Math.round(w[0]*100)}%），消费占比下降；这是"把钱变成会下蛋的鹅"的思路。`;
+ document.getElementById('pSpent').textContent=fmtE(budget)+' EACO';
+ document.getElementById('pPassive').textContent=fmtE(passive)+' EACO/年 ≈ $'+Math.round(passive*price).toLocaleString();
+ document.getElementById('pNet').textContent='$'+Math.round(net*price).toLocaleString();
+ document.getElementById('pFree').textContent=(passive>=budget*0.05)?'✅ 覆盖基础支出':'⚠ 需更多资产或更长周期';
+}
+['sBudget','sYears'].forEach(id=>document.getElementById(id).addEventListener('change',simulate));simulate();
+
+/* ============ GAME · enhanced offline v2 ============ */
+const bi=(zh,en)=> (CUR==='zh'||CUR.startsWith('zh'))?zh:en;
+const SAVE_KEY='evt_v2_save', BEST_KEY='evt_v2_best';
+
+const ROLES=[
+ {n:bi("🌱 创作者","🌱 Creator"),d:bi("UGC 贡献强，被动收入 +15%","UGC focus, passive income +15%"),bonus:{fq:6,eq:8,iq:6,passive:0.15}},
+ {n:bi("🧘 修行者","🧘 Monk"),d:bi("情绪稳定，支出 -15%","Emotionally stable, expenses -15%"),bonus:{fq:5,eq:12,iq:5,expense:-0.15}},
+ {n:bi("🛡️ 守护者","🛡️ Guardian"),d:bi("稳健，抗风险强","Steady, risk-resilient"),bonus:{fq:8,eq:6,iq:6,loss:0.75}},
+ {n:bi("🚀 创业者","🚀 Founder"),d:bi("敢投入，资产产出 +10%","Bold investor, asset yield +10%"),bonus:{fq:10,eq:4,iq:8,passive:0.10}},
+ {n:bi("📚 学者","📚 Scholar"),d:bi("认知增长快","Fast cognition growth"),bonus:{fq:6,eq:5,iq:12,mind:2}}
+];
+const SCENES=[
+ {n:bi("稳健退休","Steady Retirement"),d:bi("被动权重高、支出低","Higher passive weighting, lower expense"),bonus:{passive:0.10,expense:-0.10},focus:'free'},
+ {n:bi("情绪创业","Emotion Startup"),d:bi("产出高、波动大","High yield, high volatility"),bonus:{passive:0.18,risk:1.3},focus:'asset'},
+ {n:bi("公益先行","Impact First"),d:bi("EQ 成长快、公益支出减半","Fast EQ, half charity cost"),bonus:{eq:10,charity:0.5},focus:'eq'},
+ {n:bi("认知修行","Cognition Path"),d:bi("FQ/EQ/IQ 全面成长","Balanced FQ/EQ/IQ growth"),bonus:{fq:8,eq:8,iq:8},focus:'mind'}
+];
+const EFFECTS={
+ FQ:[{d:bi("被动收入 +10%","Passive income +10%"),fn:m=>m.passiveMul*=1.10},{d:bi("支出 -10%","Expenses -10%"),fn:m=>m.expenseMul*=0.90},{d:bi("收益事件 +15%","Gain events +15%"),fn:m=>m.gainMul*=1.15},{d:bi("认知增益翻倍","Cognition gain x2"),fn:m=>m.mindMul*=2}],
+ EQ:[{d:bi("损失减半","Losses halved"),fn:m=>m.lossMul*=0.5},{d:bi("公益收益翻倍","Charity EQ x2"),fn:m=>m.charityMul*=2},{d:bi("支出 -8%","Expenses -8%"),fn:m=>m.expenseMul*=0.92},{d:bi("收益事件 +10%","Gain events +10%"),fn:m=>m.gainMul*=1.10}],
+ IQ:[{d:bi("资产产出 +12%","Asset yield +12%"),fn:m=>m.passiveMul*=1.12},{d:bi("每季 +固定被动","Flat passive each quarter"),fn:m=>m.flatPassive+=0},{d:bi("认知增益 +50%","Cognition gain +50%"),fn:m=>m.mindMul*=1.5},{d:bi("损失 -20%","Losses -20%"),fn:m=>m.lossMul*=0.8}]
+};
+const MARKET=[
+ {n:bi("情绪经济旺季","Emotion boom"),d:bi("现金 +3% 预算","Cash +3% of budget"),fn:s=>s.cash+=s.budget*0.03},
+ {n:bi("注意力税上升","Attention tax rise"),d:bi("现金 -1.5% 预算","Cash -1.5% of budget"),fn:s=>s.cash-=s.budget*0.015*s.mods.lossMul},
+ {n:bi("牛市估值修复","Bull re-rating"),d:bi("资产估值 +15%，被动 +8%","Assets +15%, passive +8%"),fn:s=>{s.assetVal*=1.15;s.basePassive*=1.08;recalcPassive()}},
+ {n:bi("监管调整","Regulatory shift"),d:bi("资产估值 -8%","Assets -8%"),fn:s=>s.assetVal*=0.92},
+ {n:bi("AI 陪伴爆发","AI companion surge"),d:bi("被动 +2% 预算","Passive +2% of budget"),fn:s=>{s.basePassive+=s.budget*0.02;recalcPassive()}},
+ {n:bi("平稳期","Steady quarter"),d:bi("无显著变化","No major change"),fn:s=>{}}
+];
+const ACHIEVEMENTS=[
+ {id:'first',n:bi("第一桶金","First Asset"),d:bi("买下第一处资产","Buy your first asset"),c:s=>s.owned.length>=1},
+ {id:'free',n:bi("财务自由","Financial Freedom"),d:bi("被动收入覆盖支出","Passive covers expenses"),c:s=>s.expense>0&&s.passive>=s.expense},
+ {id:'collector',n:bi("认知收藏家","Mind Collector"),d:bi("内化 5 张认知卡","Internalize 5 mind cards"),c:s=>s.skills.length>=5},
+ {id:'alltrack',n:bi("七赛道集齐","All 7 Tracks"),d:bi("持有 7 处赛道资产","Own 7 track assets"),c:s=>s.owned.length>=7},
+ {id:'debtfree',n:bi("零负债","Debt-free"),d:bi("全程现金不为负","Never went into debt"),c:s=>s.minCash>=0},
+ {id:'rich',n:bi("净资产翻倍","Net Worth x2"),d:bi("净资产达初始 2 倍","Net worth doubles"),c:s=>(s.cash+s.assetVal)>=s.budget*2},
+ {id:'mind',n:bi("心智圆满","Whole Mind"),d:bi("三维均达 40","All three dims >= 40"),c:s=>s.fq>=40&&s.eq>=40&&s.iq>=40},
+ {id:'calm',n:bi("理性消费者","Rational Spender"),d:bi("理性消费 3 次","3 rational spends"),c:s=>s.rational>=3}
+];
+
+function loadBest(){try{return JSON.parse(localStorage.getItem(BEST_KEY))||[]}catch(e){return[]}}
+function saveBest(list){try{localStorage.setItem(BEST_KEY,JSON.stringify(list.slice(0,5)))}catch(e){}}
+function loadSave(){try{return JSON.parse(localStorage.getItem(SAVE_KEY))}catch(e){return null}}
+
+// --- dynamic setup injection (no HTML edits needed) ---
+const gRole=document.getElementById('gRole'),gBudget=document.getElementById('gBudget'),gPrice=document.getElementById('gPrice'),gYears=document.getElementById('gYears'),gStart=document.getElementById('gStart');
+gRole.innerHTML=ROLES.map((r,i)=>`<option value="${i}">${r.n} · ${r.d}</option>`).join('');
+const setupCard=gStart.closest('.setup')||gStart.parentNode;
+const sceneField=document.createElement('div');sceneField.className='field';
+sceneField.innerHTML=`<span>${bi('使用场景','Life Goal')}</span><select id="gScene">${SCENES.map((s,i)=>`<option value="${i}">${s.n} · ${s.d}</option>`).join('')}</select>`;
+setupCard.insertBefore(sceneField,gStart);
+const sceneNote=document.createElement('div');sceneNote.style.cssText='font-size:.78rem;color:var(--muted);flex-basis:100%;margin-top:2px';
+sceneNote.textContent=bi('适用场景：课堂财商练习 · 家庭亲子沙盘 · 社群共创工作坊 · 个人年度复盘。','Use cases: classroom · family · community workshop · annual self-review.');
+setupCard.appendChild(sceneNote);
+const resumeBtn=document.createElement('button');resumeBtn.className='btn';resumeBtn.id='resumeBtn';
+resumeBtn.textContent=bi('▶ 继续上次存档','▶ Resume saved game');resumeBtn.style.display=loadSave()?'':'none';
+setupCard.insertBefore(resumeBtn,gStart.nextSibling);
+const bestLine=document.createElement('div');bestLine.style.cssText='font-size:.78rem;color:var(--muted);flex-basis:100%';
+function refreshBest(){const b=loadBest();bestLine.textContent=b.length?bi('本地最高分','Local best')+': '+b.map(x=>x.score+'('+x.grade+')').join(' · '):bi('本地最高分','Local best')+': —'}
+refreshBest();setupCard.appendChild(bestLine);
+
+// --- extra control buttons ---
+const ctrl=document.getElementById('rollBtn').parentNode;
+function mkBtn(id,txt,fn){const b=document.createElement('button');b.className='btn sm';b.id=id;b.textContent=txt;b.disabled=true;b.addEventListener('click',fn);ctrl.appendChild(b);return b}
+const upBtn=mkBtn('upBtn',bi('⬆️ 升级资产','⬆️ Upgrade'),upgradeAsset);
+const sellBtn=mkBtn('sellBtn',bi('💸 出售资产','💸 Sell'),sellAsset);
+const skillBtn=mkBtn('skillBtn',bi('🎓 已获技能','🎓 Skills'),showSkills);
+
+const ASSET_TRACKS=TRACKS;
+function buildBoardDef(){
+ const defs=[];
+ defs.push({t:'start',ic:'🏦',nm:bi('起点·薪资','Start·Salary')});
+ ASSET_TRACKS.forEach((x,i)=>defs.push({t:'asset',ic:['🧸','🐾','🧘','🎭','🕯️','🤖','🎮'][i],nm:x.n.split(' · ')[0],cost:0.06+i*0.005,color:x.color,track:i}));
+ defs.push({t:'chance',ic:'✨',nm:bi('机会卡','Chance')});
+ defs.push({t:'spend',ic:'🛍️',nm:bi('情绪消费','Mood spend')});
+ defs.push({t:'cognition',ic:'📖',nm:bi('认知升级','Cognition')});
+ defs.push({t:'asset',ic:'💎',nm:bi('核心资产','Core asset'),cost:0.10,color:'#b8860b',track:7});
+ defs.push({t:'heal',ic:'🌿',nm:bi('疗愈休息','Healing')});
+ defs.push({t:'tax',ic:'🧾',nm:bi('情绪税','Mood tax')});
+ defs.push({t:'chance',ic:'🎴',nm:bi('机会卡','Chance')});
+ defs.push({t:'charity',ic:'❤️',nm:bi('公益正能量','Charity')});
+ defs.push({t:'spend',ic:'🎁',nm:bi('悦己消费','Treat')});
+ defs.push({t:'asset',ic:'🏛️',nm:bi('联盟门店','Alliance store'),cost:0.08,color:'#2e9a83',track:8});
+ defs.push({t:'cognition',ic:'🧠',nm:bi('认知升级','Cognition')});
+ defs.push({t:'chance',ic:'🍀',nm:bi('机会卡','Chance')});
+ return defs;
+}
+const BOARD=buildBoardDef(),boardEl=document.getElementById('board');
+function drawBoard(pos){
+ const mp=[];
+ for(let c=0;c<6;c++)mp.push([1,c+1]);
+ for(let r=2;r<=6;r++)mp.push([r,6]);
+ for(let c=5;c>=1;c--)mp.push([6,c]);
+ for(let r=5;r>=2;r--)mp.push([r,1]);
+ const cells=BOARD.map((b,i)=>{
+  const [r,col]=mp[i],owned=S.owned.includes(i),lv=S.levels[i]||0;
+  return `<div class="cell ${b.t==='asset'?'asset':''} ${i===pos?'on':''}" style="grid-row:${r};grid-column:${col};${b.color?'--c:'+b.color:''}"><div class="ic">${b.ic}</div><div class="nm">${b.nm}${lv?'<b style="color:var(--brand)"> Lv'+lv+'</b>':''}</div>${owned?'<span class="tok">🏠</span>':''}</div>`;
+ }).join('');
+ boardEl.innerHTML=cells+`<div class="center-cell"><div class="big">EACO TYCOON</div><div class="dice" id="dice">⚀ ⚀</div><div style="font-size:.78rem;color:var(--muted)">${t('st_net')}<br><b id="centerNet" style="color:var(--brand);font-size:1.1rem">—</b></div></div>`;
+ if(S.lastDice){const d=document.getElementById('dice');if(d)d.textContent=S.lastDice}
+}
+
+let S=null;
+function freshState(){
+ const roleIdx=+gRole.value,sceneIdx=+document.getElementById('gScene').value;
+ const role=ROLES[roleIdx],scene=SCENES[sceneIdx],budget=+gBudget.value,price=+gPrice.value,years=+gYears.value;
+ const rb=role.bonus||{},sb=scene.bonus||{};
+ const mods={passiveMul:1+ (rb.passive||0)+(sb.passive||0),expenseMul:1,gainMul:1,lossMul:1*(rb.loss||1),charityMul:1,mindMul:1,flatPassive:0};
+ const baseExpense=budget*0.012*(1+(rb.expense||0)+(sb.expense||0));
+ const s={roleIdx,sceneIdx,role,scene,budget,price,years,turn:0,maxTurn:years*4,pos:0,cash:budget,owned:[],levels:{},assetCosts:{},assetVal:0,basePassive:0,passive:0,baseExpense,expense:baseExpense,
+  fq:10+(rb.fq||0)+(sb.fq||0),eq:10+(rb.eq||0)+(sb.eq||0),iq:10+(rb.iq||0)+(sb.iq||0),
+  mods,skills:[],achieved:[],history:[budget*price],minCash:budget,rational:0,impulses:0,charityCount:0,
+  log:[],pending:null,atOwned:null,over:false,done:false};
+ return s;
+}
+function recalcPassive(){S.passive=S.basePassive*S.mods.passiveMul+S.mods.flatPassive;S.expense=S.baseExpense*S.mods.expenseMul}
+function initGame(){
+ S=freshState();
+ log(bi('新局开始','New game')+'：'+S.role.n+' · '+S.scene.n+' · '+fmtE(S.budget)+' EACO · '+S.years+bi(' 年',' yrs'));
+ drawBoard(0);updateUI();
+ document.getElementById('rollBtn').disabled=false;
+ document.getElementById('buyBtn').disabled=true;document.getElementById('skipBtn').disabled=true;
+ upBtn.disabled=true;sellBtn.disabled=true;skillBtn.disabled=false;
+}
+function resumeGame(){
+ const d=loadSave();if(!d){toast(bi('没有可继续的存档','No saved game'));return}
+ S={...d};
+ S.role=ROLES[S.roleIdx]||ROLES[0];S.scene=SCENES[S.sceneIdx]||SCENES[0];
+ gRole.value=String(S.roleIdx||0);gYears.value=String(S.years);gBudget.value=String(S.budget);gPrice.value=String(S.price);
+ const sc=document.getElementById('gScene');if(sc)sc.value=String(S.sceneIdx||0);
+ recalcPassive();
+ log(bi('已从本地存档继续','Resumed from local save')+' · '+bi('回合','turn')+' '+S.turn+'/'+S.maxTurn);
+ drawBoard(S.pos);updateUI();
+ document.getElementById('rollBtn').disabled=!!(S.pending||S.over);
+ document.getElementById('buyBtn').disabled=S.pending?.type!=='buy';
+ document.getElementById('skipBtn').disabled=S.pending?.type!=='buy';
+ upBtn.disabled=S.atOwned===null;sellBtn.disabled=S.atOwned===null;
+ toast(bi('存档已恢复','Save restored'));
+}
+function log(x){S.log.unshift('· '+x);if(S.log.length>60)S.log.pop();const el=document.getElementById('gLog');if(el)el.innerHTML=S.log.map(l=>`<div>${l}</div>`).join('')}
+function fmt(n){return fmtE(n)}
+function updateUI(){
+ setTxt('stCash',fmt(S.cash)+' E'+(S.cash<0?' ⚠':''));setTxt('stAsset',fmt(S.assetVal)+' E');setTxt('stPassive',fmt(S.passive)+' E');setTxt('stExpense',fmt(S.expense)+' E');
+ const net=(S.cash+S.assetVal)*S.price;setTxt('stNet','$'+Math.round(net).toLocaleString());
+ const ratio=S.expense>0?Math.min(S.passive/S.expense,3):0;setTxt('stFree',(ratio*100).toFixed(0)+'%');
+ document.getElementById('freeBar').style.width=Math.min(ratio/1.5*100,100)+'%';
+ setTxt('dFQ',S.fq);setTxt('dEQ',S.eq);setTxt('dIQ',S.iq);
+ setTxt('phaseTag',bi('第 ','Yr ')+(Math.floor(S.turn/4)+1)+'/'+S.years+bi(' 年 · 第 ',' · Q')+(S.turn%4+1));
+ setTxt('turnInfo',bi('回合','Turn')+' '+S.turn+'/'+S.maxTurn+' · '+S.role.n);
+ setTxt('centerNet','$'+Math.round(net).toLocaleString());
+}
+function setTxt(id,v){const e=document.getElementById(id);if(e)e.textContent=v}
+function checkAchievements(silent){
+ ACHIEVEMENTS.forEach(a=>{
+  if(!S.achieved.includes(a.id)&&a.c(S)){
+   S.achieved.push(a.id);
+   if(!silent){toast('🏅 '+bi('成就解锁','Achievement')+'：'+a.n);log('🏅 '+bi('成就','Achievement')+'「'+a.n+'」：'+a.d)}
+  }
+ });
+}
+function save(){if(S&&!S.over){try{const d={...S,role:undefined,scene:undefined};localStorage.setItem(SAVE_KEY,JSON.stringify(d))}catch(e){}}}
+function afterAction(){
+ clearPending();recalcPassive();S.history.push(Math.round((S.cash+S.assetVal)*S.price));checkAchievements();save();updateUI();
+ if(S.turn>=S.maxTurn&&!S.pending&&!S.over)endGame();
+}
+function roll(){
+ if(!S||S.over||S.pending)return;
+ const d1=1+Math.floor(Math.random()*6),d2=1+Math.floor(Math.random()*6),sum=d1+d2;
+ S.lastDice=['⚀','⚁','⚂','⚃','⚄','⚅'][d1-1]+' '+['⚀','⚁','⚂','⚃','⚄','⚅'][d2-1];
+ S.pos=(S.pos+sum)%BOARD.length;S.turn++;
+ S.cash+=S.passive;S.cash-=S.expense;
+ if(S.cash<S.minCash)S.minCash=S.cash;
+ let debtMsg='';
+ if(S.cash<0){const it=-S.cash*0.02;S.cash-=it;debtMsg=' · '+bi('负债利息','Debt interest')+' -'+fmt(it)}
+ log(bi('掷出','Rolled')+' '+sum+'，'+bi('到达','landed on')+'「'+BOARD[S.pos].nm+'」；'+bi('被动','passive')+' +'+fmt(S.passive)+'，'+bi('支出','expense')+' -'+fmt(S.expense)+debtMsg);
+ const newYear=S.turn%4===1&&S.turn>1;
+ if(newYear){const ev=MARKET[Math.floor(Math.random()*MARKET.length)];ev.fn(S);log('📊 '+bi('年度市场事件','Yearly market event')+'「'+ev.n+'」：'+ev.d)}
+ S.history.push(Math.round((S.cash+S.assetVal)*S.price));
+ resolveTile();drawBoard(S.pos);updateUI();
+ const dice=document.getElementById('dice');if(dice&&S.lastDice)dice.textContent=S.lastDice;
+ if(S.turn>=S.maxTurn&&!S.pending)endGame();
+}
+function closeModal(){const m=document.getElementById('modal');if(m)m.classList.remove('on')}
+function resolveTile(){
+ const b=BOARD[S.pos];
+ S.atOwned=null;upBtn.disabled=true;sellBtn.disabled=true;
+ if(b.t==='asset'){
+  if(S.owned.includes(S.pos)){S.atOwned=S.pos;upBtn.disabled=false;sellBtn.disabled=false;log('「'+b.nm+'」'+bi('已持有，可升级或出售','already owned — upgrade or sell available'));afterAction();return}
+  const cost=S.budget*b.cost;S.pending={type:'buy',cost,i:S.pos};
+  document.getElementById('buyBtn').disabled=false;document.getElementById('skipBtn').disabled=false;
+  log(bi('可购入','Can buy')+'「'+b.nm+'」'+fmt(cost)+' EACO，'+bi('每季产生被动收入','generates quarterly passive income'));
+ }
+ else if(b.t==='start'){const pay=S.budget*0.02;S.cash+=pay;log(bi('起点领取季度薪资','Quarterly salary')+' +'+fmt(pay));afterAction()}
+ else if(b.t==='chance'){drawChance()}
+ else if(b.t==='spend'){drawSpend()}
+ else if(b.t==='cognition'){drawMindCards()}
+ else if(b.t==='heal'){S.eq+=4;log('🌿 '+bi('疗愈休息：EQ+4','Healing rest: EQ+4'));afterAction()}
+ else if(b.t==='tax'){const amt=S.budget*0.01*S.mods.lossMul;S.cash-=amt;log('🧾 '+bi('情绪税/注意力税','Mood/attention tax')+' -'+fmt(amt));afterAction()}
+ else if(b.t==='charity'){const amt=S.budget*0.008*(S.scene.focus==='eq'?S.scene.bonus.charity||1:1)*S.mods.lossMul;S.cash-=amt;const eq=5*S.mods.charityMul;S.eq+=eq;S.charityCount++;log('❤️ '+bi('公益正能量','Charity')+' -'+fmt(amt)+'，EQ+'+Math.round(eq));afterAction()}
+}
+function drawChance(){
+ const b=S.budget,opts=[
+  {n:bi('🤝 稳健复购','🤝 Steady repeat'),d:bi('现金 +4%，FQ+2','Cash +4%, FQ+2'),fn:()=>{S.cash+=b*0.04*S.mods.gainMul;S.fq+=2}},
+  {n:bi('🚀 共创投入','🚀 Co-create'),d:bi('被动 +1.2%，现金 -2%','Passive +1.2%, cash -2%'),fn:()=>{S.basePassive+=b*0.012*S.mods.gainMul;S.cash-=b*0.02*S.mods.lossMul}},
+  {n:bi('❤️ 社群陪伴','❤️ Community care'),d:bi('EQ+5，现金 -0.8%','EQ+5, cash -0.8%'),fn:()=>{S.eq+=5;S.cash-=b*0.008*S.mods.lossMul}}
+ ];
+ S.pending={type:'chance',options:opts};
+ openModal(`<h3>✨ ${bi('机会卡 · 做一个财商决策','Chance card · make a choice')}</h3><p style="font-size:.84rem;color:var(--muted)">${bi('没有标准答案，取决于你的目标。','No single right answer — it depends on your goal.')}</p>`+
+  opts.map((o,i)=>`<button class="btn" style="width:100%;margin:6px 0;text-align:left" onclick="pickChance(${i})"><b>${o.n}</b><br><small style="color:var(--muted)">${o.d}</small></button>`).join('')+
+  `<div style="text-align:center;margin-top:10px"><button class="btn sm" onclick="pickChance(-1)">${bi('放弃','Skip')}</button></div>`);
+}
+function pickChance(i){
+ if(!S.pending||S.pending.type!=='chance')return;
+ if(i>=0){const o=S.pending.options[i];o.fn();log('✨ '+o.n+'：'+o.d)}else log('✨ '+bi('放弃机会','Skipped chance'));
+ closeModal();afterAction();
+}
+function drawSpend(){
+ const b=S.budget,opts=[
+  {n:bi('🛍️ 冲动治愈','🛍️ Impulse'),d:bi('现金 -2%，EQ+2','Cash -2%, EQ+2'),fn:()=>{S.cash-=b*0.02*S.mods.lossMul;S.eq+=2;S.impulses++}},
+  {n:bi('🧊 理性识别','🧊 Rational'),d:bi('省下开销，FQ+2','Save money, FQ+2'),fn:()=>{S.cash+=b*0.005;S.fq+=2;S.rational++}}
+ ];
+ S.pending={type:'spend',options:opts};
+ openModal(`<h3>🛍️ ${bi('情绪消费 · 想要还是需要？','Mood spend · want or need?')}</h3><p style="font-size:.84rem;color:var(--muted)">${bi('即时满足很诱人，但复利需要克制。','Instant gratification feels good, but compounding needs restraint.')}</p>`+
+  opts.map((o,i)=>`<button class="btn" style="width:100%;margin:6px 0;text-align:left" onclick="pickSpend(${i})"><b>${o.n}</b><br><small style="color:var(--muted)">${o.d}</small></button>`).join(''));
+}
+function pickSpend(i){
+ if(!S.pending||S.pending.type!=='spend')return;
+ if(i>=0){const o=S.pending.options[i];o.fn();log('🛍️ '+o.n+'：'+o.d)}
+ closeModal();afterAction();
+}
+function drawMindCards(){
+ const pool=[...MINDS],picks=[];
+ for(let i=0;i<3&&pool.length;i++)picks.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
+ S.pending={type:'mind',options:picks.map(m=>{const arr=EFFECTS[m[0]];return{mind:m,eff:arr[Math.floor(Math.random()*arr.length)]}})};
+ openModal(`<h3>📖 ${bi('认知升级 · 选择内化一张卡','Cognition · internalize one card')}</h3><p style="font-size:.84rem;color:var(--muted)">${bi('从 100 个高维认知模型中抽取，选中的会成为你的持续技能。','Drawn from 100 models; your pick becomes a lasting skill.')}</p>`+
+  S.pending.options.map((o,i)=>`<button class="btn" style="width:100%;margin:6px 0;text-align:left" onclick="pickMind(${i})"><b>${o.mind[0]} · ${o.mind[1]}</b><br><small style="color:var(--muted)">${o.mind[2]}</small><br><small style="color:var(--brand)">→ ${o.eff.d}</small></button>`).join('')+
+  `<div style="text-align:center;margin-top:10px"><button class="btn sm" onclick="pickMind(-1)">${bi('都不选','Skip')}</button></div>`);
+}
+function pickMind(i){
+ if(!S.pending||S.pending.type!=='mind')return;
+ if(i>=0){
+  const o=S.pending.options[i];o.eff.fn(S.mods);
+  S.skills.push({n:o.mind[1],dim:o.mind[0],d:o.eff.d});
+  const g=Math.max(1,Math.round(3*S.mods.mindMul));
+  if(o.mind[0]==='FQ')S.fq+=g;else if(o.mind[0]==='EQ')S.eq+=g;else S.iq+=g;
+  log('📖 '+bi('内化认知','Internalized')+'「'+o.mind[1]+'」：'+o.eff.d);
+  toast('🎓 '+bi('新技能','New skill')+'：'+o.mind[1]);
+ }else log('📖 '+bi('放弃认知卡','Skipped mind card'));
+ closeModal();afterAction();
+}
+function buyAsset(){
+ if(!S.pending||S.pending.type!=='buy')return;
+ const {cost,i}=S.pending;
+ if(S.cash<cost){log(bi('余额不足，无法购入','Not enough cash'));clearPending();return}
+ S.cash-=cost;S.owned.push(i);S.assetCosts[i]=cost;S.assetVal+=cost;
+ S.basePassive+=cost*0.10/4*(1+(S.role.bonus.passive||0));
+ log('🏠 '+bi('购入','Bought')+'「'+BOARD[i].nm+'」'+fmt(cost)+'，'+bi('季度被动','quarterly passive')+' +'+fmt(cost*0.10/4*(1+S.mods.passiveMul)));
+ clearPending();afterAction();
+}
+function skipAsset(){if(!S.pending||S.pending.type!=='buy')return;log(bi('放弃本次购入，保留现金','Skipped purchase, kept cash'));clearPending();afterAction()}
+function clearPending(){
+ S.pending=null;
+ document.getElementById('buyBtn').disabled=true;document.getElementById('skipBtn').disabled=true;
+}
+function upgradeAsset(){
+ if(!S||S.atOwned===null)return;
+ const i=S.atOwned,cost=S.budget*0.03;
+ if(S.cash<cost){toast(bi('现金不足','Not enough cash'));return}
+ S.cash-=cost;S.assetCosts[i]=(S.assetCosts[i]||0)+cost;S.assetVal+=cost;
+ S.basePassive+=cost*0.14/4;S.levels[i]=(S.levels[i]||0)+1;
+ log('⬆️ '+bi('升级','Upgraded')+'「'+BOARD[i].nm+'」→ Lv'+S.levels[i]+'，'+bi('被动提升','passive up'));
+ afterAction();
+}
+function sellAsset(){
+ if(!S||S.atOwned===null)return;
+ const i=S.atOwned,val=S.assetCosts[i]||0,refund=val*0.7;
+ S.cash+=refund;S.assetVal-=val;S.basePassive-=val*0.10/4;
+ S.owned=S.owned.filter(x=>x!==i);delete S.assetCosts[i];delete S.levels[i];
+ log('💸 '+bi('出售','Sold')+'「'+BOARD[i].nm+'」，'+bi('回收','refund')+' +'+fmt(refund)+'（70%）');
+ S.atOwned=null;upBtn.disabled=true;sellBtn.disabled=true;afterAction();
+}
+function showSkills(){
+ const list=S.skills.length?S.skills.map(s=>`<div class="stat-row"><span>${s.dim} · ${s.n}</span><b style="font-size:.78rem;color:var(--muted)">${s.d}</b></div>`).join(''):`<p style="color:var(--muted);font-size:.85rem">${bi('还没有技能，落在「认知升级」格可内化认知卡。','No skills yet — land on a Cognition tile to gain one.')}</p>`;
+ openModal(`<h3>🎓 ${bi('已获认知技能','Acquired skills')}（${S.skills.length}）</h3>${list}<div style="text-align:center;margin-top:14px"><button class="btn primary" onclick="closeModal()">${bi('关闭','Close')}</button></div>`);
+}
+function netChart(h){
+ if(!h||h.length<2)return '';
+ const w=560,ht=130,p=10,max=Math.max(...h),min=Math.min(...h),rng=(max-min)||1;
+ const pts=h.map((v,i)=>`${(p+i*(w-2*p)/(h.length-1)).toFixed(1)},${(ht-p-(v-min)/rng*(ht-2*p)).toFixed(1)}`).join(' ');
+ const area=`${p},${ht-p} ${pts} ${w-p},${ht-p}`;
+ return `<svg viewBox="0 0 ${w} ${ht}" style="width:100%;height:130px;background:var(--panel2);border-radius:10px" preserveAspectRatio="none">
+  <polygon points="${area}" fill="color-mix(in srgb,var(--brand) 14%,transparent)"/>
+  <polyline points="${pts}" fill="none" stroke="var(--brand)" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="${p}" y="${p+10}" font-size="10" fill="var(--muted)">$${Math.round(max).toLocaleString()}</text>
+  <text x="${p}" y="${ht-2}" font-size="10" fill="var(--muted)">$${Math.round(min).toLocaleString()}</text></svg>`;
+}
+function endGame(){
+ S.over=true;document.getElementById('rollBtn').disabled=true;
+ clearPending();recalcPassive();checkAchievements();
+ const ratio=S.expense>0?S.passive/S.expense:0,deploy=(S.assetVal/S.budget);
+ const score=Math.min(100,Math.round((S.fq+S.eq+S.iq)/3+ratio*20+deploy*20+S.skills.length*1.5));
+ const grade=score>=90?'S':score>=78?'A':score>=64?'B':score>=50?'C':'D';
+ const net=(S.cash+S.assetVal)*S.price;
+ const best=loadBest();best.push({score,grade,years:S.years,role:S.role.n,net:Math.round(net),t:Date.now()});best.sort((a,b)=>b.score-a.score);saveBest(best);refreshBest();
+ try{localStorage.removeItem(SAVE_KEY)}catch(e){}
+ const badges=S.achieved.map(id=>{const a=ACHIEVEMENTS.find(x=>x.id===id);return a?`<span style="display:inline-block;font-size:.72rem;padding:3px 9px;margin:3px;border-radius:999px;background:var(--panel2);color:var(--brand)">🏅 ${a.n}</span>`:''}).join('');
+ const advice=ratio>=1?bi('你的被动收入已覆盖支出——这就是「不在场也能赚钱」的雏形。','Your passive income covers expenses — the seed of earning while absent.')
+  :ratio>=0.5?bi('被动收入接近支出，继续把资源投入生息资产与认知。','Passive nears expenses — keep allocating to income assets and cognition.')
+  :bi('被动收入不足，警惕把钱花在纯消费与炒作上。','Passive too low — beware spending on pure consumption and speculation.');
+ const deployNote=deploy<0.4?bi('投入资产比例偏低，「花完」不等于「变没」，要把钱配置成资产。','Low asset allocation — "spending" is not "losing"; allocate into assets.'):'';
+ openModal(`<h3>🏁 ${S.years} ${bi('年复盘报告','Year Review')} · ${S.role.n} · ${S.scene.n}</h3>
+  <div class="grade">${grade}</div><p style="text-align:center;color:var(--muted);font-size:.85rem">${bi('综合财商得分','Financial IQ score')} ${score}/100</p>
+  ${netChart(S.history)}
+  <div class="stat-row"><span>${bi('期末净资产','End net worth')}</span><b>$${Math.round(net).toLocaleString()}</b></div>
+  <div class="stat-row"><span>${bi('被动收入 / 季度支出','Passive / quarterly expense')}</span><b>${(ratio*100).toFixed(0)}% ${ratio>=1?'✅ '+bi('财务自由','Financially free'):''}</b></div>
+  <div class="stat-row"><span>EACO ${bi('投入资产比例','asset allocation')}</span><b>${(deploy*100).toFixed(0)}%</b></div>
+  <div class="stat-row"><span>FQ / EQ / IQ</span><b>${S.fq} / ${S.eq} / ${S.iq}</b></div>
+  <div class="stat-row"><span>${bi('内化认知技能','Mind skills')}</span><b>${S.skills.length}</b></div>
+  <div style="margin-top:10px"><b style="font-size:.8rem">${bi('解锁成就','Achievements unlocked')}（${S.achieved.length}/${ACHIEVEMENTS.length}）</b><div>${badges||'<span style="color:var(--muted);font-size:.78rem">—</span>'}</div></div>
+  <p style="margin-top:12px;font-size:.86rem">${bi('复盘','Review')}：${advice} ${deployNote}</p>
+  <div style="margin-top:14px;padding:12px;border-left:4px solid var(--brand);background:var(--panel2);border-radius:8px;font-size:.82rem">
+   <b>${bi('闭环下一步：把策略带回真实世界','Close the loop: bring the strategy into the real world')}</b><br>
+   <a href="#tracks" onclick="closeModal()">🌈 ${bi('七大赛道 · 选一个真实场景','7 tracks · pick a real scenario')}</a> ·
+   <a href="#table" onclick="closeModal()">📋 ${bi('一页落地表 · 试点与 KPI','Landing table · pilot & KPI')}</a> ·
+   <a href="#income" onclick="closeModal()">🧭 ${bi('被动收入方法论','Passive income method')}</a></div>
+  <p style="font-size:.76rem;color:var(--muted);margin-top:10px">${bi('纯教育模拟，非投资建议。EACO 单价为游戏假设，请认准 CA，谨防假币。','Educational simulation only, not investment advice. EACO price is an assumption; verify the CA, beware of fakes.')}</p>
+  <div style="text-align:center;margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+   <button class="btn primary" onclick="initGame();closeModal()">${bi('再玩一局','Play again')}</button>
+   <button class="btn" onclick="copyReport()">${bi('复制复盘','Copy report')}</button>
+   <button class="btn" onclick="closeModal()">${bi('关闭','Close')}</button></div>`);
+}
+function copyReport(){
+ const lines=[bi('地球村财商大富翁 · 复盘报告','Earth Village Tycoon · Review'),
+  `${S.years}${bi('年','yr')} · ${S.role.n} · ${S.scene.n}`,
+  `${bi('净资产','Net worth')}: $${Math.round((S.cash+S.assetVal)*S.price).toLocaleString()}`,
+  `FQ/EQ/IQ: ${S.fq}/${S.eq}/${S.iq} · ${bi('技能','skills')} ${S.skills.length} · ${bi('成就','achievements')} ${S.achieved.length}/${ACHIEVEMENTS.length}`,
+  bi('纯教育模拟，非投资建议。','Educational simulation, not investment advice.')];
+ const txt=lines.join('\n');
+ try{navigator.clipboard.writeText(txt).then(()=>toast(bi('复盘已复制','Report copied'))).catch(()=>fallbackCopy(txt))}catch(e){fallbackCopy(txt)}
+}
+function fallbackCopy(txt){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast(bi('复盘已复制','Report copied'))}catch(e){}document.body.removeChild(ta)}
+
+gStart.addEventListener('click',initGame);
+resumeBtn.addEventListener('click',resumeGame);
+document.getElementById('rollBtn').addEventListener('click',roll);
+document.getElementById('buyBtn').addEventListener('click',buyAsset);
+document.getElementById('skipBtn').addEventListener('click',skipAsset);
+// expose for modal onclick handlers
+window.pickChance=pickChance;window.pickSpend=pickSpend;window.pickMind=pickMind;
+window.closeModal=closeModal;window.copyReport=copyReport;window.initGame=initGame;
+initGame();
+</script>
+</body>
+</html>
